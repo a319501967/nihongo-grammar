@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语法地图 · 判断入口卡 ＋ 语法族</title>
+<style>
+  :root{
+    --ink:#23201c; --ink-2:#5b544c; --ink-3:#8a8177;
+    --line:#ddd7cd; --line-2:#ece7de; --bg:#f7f5f1; --card:#fffdfa;
+    --accent:#2f6b63; --accent-soft:#e8f0ee;
+    --warn:#a8452f; --warn-soft:#fbeee9;
+    --gold:#8a6d2f; --gold-soft:#f5efdf;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0 0 80px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    font-size:15px; line-height:1.78; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  nav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(247,245,241,.96); backdrop-filter:saturate(180%) blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .inner{
+    max-width:880px;margin:0 auto;padding:9px 20px;
+    display:flex; gap:14px; overflow-x:auto; font-size:13px; white-space:nowrap;
+  }
+  nav a{color:var(--ink-2);text-decoration:none;padding-bottom:1px;border-bottom:1px solid transparent;}
+  nav a:hover{color:var(--accent);border-color:var(--accent);}
+  nav a.home{color:var(--ink-3);}
+
+  header.title{padding:26px 0 20px;border-bottom:2px solid var(--ink);margin-bottom:8px;}
+  header.title h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;font-weight:700;}
+  header.title .sub{color:var(--ink-3);font-size:13.5px;}
+
+  section{padding:32px 0 6px;border-bottom:1px solid var(--line-2);}
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-size:20px;margin:0 0 6px;padding-left:12px;
+    border-left:4px solid var(--accent);line-height:1.4;font-weight:700;
+  }
+  h2 .num{color:var(--accent);font-size:12.5px;font-weight:600;margin-right:8px;letter-spacing:1px;}
+  h2 .tag{
+    display:inline-block;background:var(--gold-soft);color:var(--gold);
+    font-size:11.5px;padding:1px 7px;border-radius:3px;margin-left:8px;
+    vertical-align:2px;font-weight:600;letter-spacing:.5px;
+  }
+  .lead{color:var(--ink-3);font-size:13px;margin:0 0 14px;}
+  h3{font-size:15.5px;margin:24px 0 8px;font-weight:700;}
+  h3 .k{color:var(--accent);font-size:12px;font-weight:600;margin-right:6px;}
+  p{margin:0 0 10px;}
+  .muted{color:var(--ink-2);}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:14px;background:var(--card);}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top;}
+  th{background:#f2efe9;font-weight:700;font-size:13.5px;}
+  td.jp,th.jp{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;}
+
+  .jp{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;}
+  code{background:#f0ede6;padding:1px 5px;border-radius:3px;font-family:"SF Mono",Menlo,monospace;font-size:13px;}
+
+  .key{background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 14px;margin:12px 0;border-radius:0 4px 4px 0;font-size:14.5px;}
+  .key b{color:var(--accent);}
+  .pit{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;margin:12px 0;border-radius:0 4px 4px 0;font-size:14px;}
+  .pit b{color:var(--warn);}
+  .why{background:var(--gold-soft);border-left:3px solid var(--gold);padding:10px 14px;margin:12px 0;border-radius:0 4px 4px 0;font-size:14px;}
+  .why b{color:var(--gold);}
+
+  .no{color:var(--warn);}
+  .yes{color:var(--accent);font-weight:600;}
+
+  ul.tight{margin:8px 0 12px;padding-left:22px;}
+  ul.tight li{margin-bottom:5px;}
+
+  .pair{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 16px;margin:10px 0;font-size:14.5px;}
+  .pair .jp{font-weight:600;}
+  .pair .note{color:var(--ink-3);font-size:13px;margin-top:3px;}
+
+  /* 释义表：忘了意思时查这里 */
+  .gloss td:first-child{width:20%;font-weight:700;font-size:15px;color:var(--accent);}
+  .gloss td .sub2{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.55;}
+  .gloss td .ex{display:block;font-size:13px;color:var(--ink-2);margin-top:2px;}
+
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px;}
+  @media (max-width:640px){.card-grid{grid-template-columns:1fr;}}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:11px 14px;font-size:13.5px;}
+  .mini .t{font-weight:700;font-size:12px;color:var(--ink-3);letter-spacing:.5px;margin-bottom:4px;}
+
+  /* 入口卡：最显眼 */
+  .entry{
+    background:var(--card);border:2px solid var(--ink);border-radius:6px;
+    padding:4px 0 0;margin:16px 0 20px;overflow:hidden;
+  }
+  .entry table{margin:0;font-size:14px;}
+  .entry th{background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.5px;border-color:var(--ink);}
+  .entry td{border-left:none;border-right:none;}
+  .entry tr:nth-child(even) td{background:#faf8f4;}
+  .entry .do{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:600;color:var(--accent);}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 14px;}
+    header.title h1{font-size:21px;}
+    th,td{padding:7px 9px;font-size:13px;}
+    table{font-size:13px;}
+    h2{font-size:17.5px;}
+  }
+
+  @media print{
+    body{background:#fff;padding:0;font-size:11pt;}
+    nav{display:none;}
+    section{break-inside:auto;}
+    table{break-inside:avoid;}
+    .entry{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="home" href="index.html">← 目录</a>
+    <a href="#entry">判断入口卡</a>
+    <a href="#f1">① 原因与条件</a>
+    <a href="#f2">② 句尾语气</a>
+    <a href="#f3">③ 助词多义</a>
+    <a href="#wrong">错题台账</a>
+    <a href="#how">怎么用</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="title">
+  <h1>语法地图</h1>
+  <div class="sub">判断入口卡 ＋ 语法族对照 ｜ 2026-11-30 建，含 3 族样板（余下 7 族待补）</div>
+</header>
+
+<!-- ============ 入口卡 ============ -->
+<section id="entry">
+  <h2><span class="num">00</span>判断入口卡<span class="tag">每天读 2 分钟</span></h2>
+  <p class="lead">做题时脑子里跑的就是这张表。看到某个词，先执行对应的那一个动作，再谈意思。</p>
+
+  <div class="entry">
+    <table>
+      <tr><th style="width:24%">遇到</th><th style="width:30%">先做什么</th><th>结论</th></tr>
+      <tr><td class="jp">そうだ</td><td>看 <span class="jp">そう</span> 前面的<b>尾巴在不在</b></td><td>在（る／い／だ）＝<b>听说</b>；没了＝<b>看起来</b></td></tr>
+      <tr><td class="jp">从句里的 の</td><td><b>换成 が 读一遍</b></td><td>通＝可用；不通＝这里不是主语，改用相应助词（如 に）</td></tr>
+      <tr><td class="jp">たら</td><td>看前面是不是 <b>た形</b></td><td class="do">名词／な形→だったら｜い形→かったら｜动词→たら</td></tr>
+      <tr><td class="jp">ば</td><td>看前面是不是 <b>え段／れ／けれ</b></td><td class="do">書け＋ば（五段）｜食べれ＋ば（一段）｜高けれ＋ば（い形）</td></tr>
+      <tr><td class="jp">に vs を</td><td>看<b>谓语是动词还是形容词</b></td><td>动词→を｜形容词→に</td></tr>
+      <tr><td class="jp">も（<b>疑问词</b>＋も 时）</td><td>看<b>句尾肯定还是否定</b></td><td>肯定＝都｜否定＝都不（普通名词＋も 就是“也”，与句尾无关）</td></tr>
+      <tr><td class="jp">なかなか・いつか 等副词</td><td>先看<b>句尾</b>再选词</td><td class="do">たい→いつか｜でしょう→たぶん｜た→やっと</td></tr>
+      <tr><td class="jp">くれる・もらう</td><td>看<b>谁受益</b></td><td>我受益→くれる／もらう｜我施予→あげる</td></tr>
+      <tr><td class="jp">でしょう vs んです</td><td>看<b>在回答哪个问题</b></td><td>会怎样→推测（でしょう）｜为什么→んです</td></tr>
+      <tr><td class="jp">ところだ</td><td>看<b>前面是哪种形</b></td><td class="do">辞書→正要｜ている→正在｜た→刚刚</td></tr>
+      <tr><td class="jp">ておく vs てある</td><td>看是<b>动作还是状态</b></td><td>动作（を）→ておく｜状态（が）→てある</td></tr>
+      <tr><td class="jp">すぎる</td><td>找<b>词干</b></td><td>い形去 い｜な形本身｜动词ます形去ます</td></tr>
+    </table>
+  </div>
+
+  <div class="key">
+    <b>这张卡的使用方式：</b>不是背下来，是每天扫一遍。做到第 20 次时，看到 <span class="jp">そう</span> 会自动去找尾巴。
+  </div>
+</section>
+
+<!-- ============ 族 1 ============ -->
+<section id="f1">
+  <h2><span class="num">①</span>原因与条件族<span class="tag">11-23 / 11-24 / 11-25 / 11-26</span></h2>
+  <p class="lead">这一族最容易散的，是「原因」「条件」「逆接」「时间先后」四件事被混着记。<br>
+  顺序：<b>先看成员释义</b>（忘了意思就查这四张）→ 判据 → 补讲 → 对立句 → 误判。</p>
+
+  <h3><span class="k">成员释义 ①条件</span>四种“如果”</h3>
+  <table class="gloss">
+    <tr><th style="width:20%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">と</td><td>一…就…；只要…就（<b>必然・恒常・机械反应</b>）<span class="sub2">辞书形 ＋ と　｜　后项不能是意志・请求</span><span class="ex jp">春になる<b>と</b>花が咲く／ボタンを押す<b>と</b>開く</span></td></tr>
+    <tr><td class="jp">ば</td><td>如果…的话（<b>假定条件</b>）<span class="sub2">仮定形 ＋ ば（書け／食べれ／高けれ）　｜　后项多为可能・评价</span><span class="ex jp">安けれ<b>ば</b>買う／お金があれ<b>ば</b>行ける</span></td></tr>
+    <tr><td class="jp">たら</td><td>…了的话（<b>完成之后</b>）<span class="sub2">た形 ＋ ら　｜　最口语、限制最少</span><span class="ex jp">駅に着い<b>たら</b>電話して／安かっ<b>たら</b>買う</span></td></tr>
+    <tr><td class="jp">なら</td><td>既然是…／如果要…（<b>承接对方话题</b>）<span class="sub2">名词・な形 ＋ なら；动词・い形普通形 ＋ なら</span><span class="ex jp">日本に行く<b>なら</b>京都も見て／学生<b>なら</b>無料</span></td></tr>
+  </table>
+
+  <h3><span class="k">成员释义 ②原因</span>五个“因为”</h3>
+  <table class="gloss">
+    <tr><th style="width:20%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">から</td><td>因为（<b>主观理由</b>，最口语）<span class="sub2">普通形 ＋ から</span><span class="ex jp">寒い<b>から</b>窓を閉める</span></td></tr>
+    <tr><td class="jp">ので</td><td>因为（<b>客观、柔和</b>，礼貌场合）<span class="sub2">普通形 ＋ ので</span><span class="ex jp">寒い<b>ので</b>閉めます</span></td></tr>
+    <tr><td class="jp">ために</td><td>由于…（<b>书面</b>）；也表<b>目的</b>“为了…”<span class="sub2">名词＋の＋ため（に）／辞书形＋ため（に）</span><span class="ex jp">雨の<b>ため</b>中止になった</span></td></tr>
+    <tr><td class="jp">おかげで</td><td><b>多亏</b>（好结果）<span class="sub2">名词＋の＋おかげで</span><span class="ex jp">先生の<b>おかげで</b>合格した</span></td></tr>
+    <tr><td class="jp">せいで</td><td><b>都怪</b>（坏结果）<span class="sub2">名词＋の＋せいで</span><span class="ex jp">雨の<b>せいで</b>遅れた</span></td></tr>
+  </table>
+
+  <h3><span class="k">成员释义 ③逆接</span>三个“但是”</h3>
+  <table class="gloss">
+    <tr><th style="width:20%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">のに</td><td>明明…却（<b>遗憾・不满</b>，期待落空）<span class="sub2">普通形 ＋ のに（名词・な形 ＋ な）</span><span class="ex jp">作った<b>のに</b>忘れた</span></td></tr>
+    <tr><td class="jp">けど</td><td>但是（<b>口语</b>转折）<span class="sub2">普通形 ＋ けど</span><span class="ex jp">高い<b>けど</b>買う</span></td></tr>
+    <tr><td class="jp">が</td><td>但是（<b>书面</b>转折）<span class="sub2">普通形 ＋ が</span><span class="ex jp">高い<b>が</b>買う</span></td></tr>
+  </table>
+
+  <h3><span class="k">成员释义 ④时间</span>三个“先后”</h3>
+  <table class="gloss">
+    <tr><th style="width:20%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">あとで</td><td>…之后（时间先后，中间可隔一段）<span class="sub2">た形 ＋ あとで／名词＋の＋あとで</span><span class="ex jp">終わっ<b>た</b>あとで</span></td></tr>
+    <tr><td class="jp">まえに</td><td>…之前<span class="sub2">辞书形 ＋ まえに／名词＋の＋まえに</span><span class="ex jp">終わ<b>る</b>まえに</span></td></tr>
+    <tr><td class="jp">てから</td><td>做完…之后（<b>紧接</b>，以此为起点）<span class="sub2">て形 ＋ から</span><span class="ex jp">食べ<b>てから</b>行く</span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先问两句话是什么关系</h3>
+  <div class="key">
+    <b>时间先后？因果？假定？还是期待落空？</b><br>
+    时间→あとで／てから｜因果→から・ので｜假定→と・ば・たら・なら｜期待落空→のに
+  </div>
+
+  <div class="pit">
+    <b>两条硬限制（同一主体的连续动作除外，见下方补讲）：</b><br>
+    <span class="no">✗</span> <span class="jp">春になる<b>と</b>、花見に行こう</span>　→ <span class="jp">と</span> 后项不能是意志・请求<br>
+    <span class="no">✗</span> <span class="jp">お金があれ<b>ば</b>、買いなさい</span>　→ <span class="jp">ば</span> 后项一般也不含命令
+  </div>
+
+  <h3><span class="k">补讲</span>たら 和「假定形」到底是什么关系</h3>
+
+  <p class="muted">你问到点子上了：它们同属“假定条件”，但<b>词形来源完全不同</b>。</p>
+
+  <table>
+    <tr><th style="width:22%"></th><th style="width:34%">假定形（仮定形）</th><th>たら</th></tr>
+    <tr><td><b>词形</b></td><td>専用的条件形：<b>書け／食べれ／高けれ</b></td><td><b>た形 ＋ ら</b>：書いた＋ら、高かった＋ら</td></tr>
+    <tr><td><b>后面接什么</b></td><td>必须接 <b>ば</b> 才能用（書け＋ば）</td><td>ら 本身就是助词，直接成句</td></tr>
+    <tr><td><b>本质</b></td><td>“假定”这一语法意义有专属形态</td><td><b>借过去式</b>表“那件事完成了之后”</td></tr>
+  </table>
+
+  <div class="why">
+    <b>所以 たら 不是假定形。</b>它是「た形 + ら」——先有“完了”，再有“如果”。<br>
+    这也解释了 11-25 那张接续表为什么长那样：<b>たら 守的是た形的规矩</b>（名词要 だったら、い形要 かったら），
+    而 <b>ば 守的是假定形的规矩</b>（書け・食べれ・高けれ）。
+  </div>
+
+  <div class="card-grid">
+    <div class="mini">
+      <div class="t">たら ＝ た形 ＋ ら</div>
+      <div class="jp">学生<b>だったら</b>／高<b>かったら</b>／行っ<b>たら</b></div>
+    </div>
+    <div class="mini">
+      <div class="t">ば ＝ 仮定形 ＋ ば</div>
+      <div class="jp">高<b>ければ</b>／行<b>けば</b>／食べ<b>れば</b></div>
+    </div>
+  </div>
+  <p class="muted">名词和な形容词<b>没有「ば」形</b>，改用 <b>なら</b>：<span class="jp">学生<b>なら</b>／静か<b>なら</b></span>（书面可写成 ならば）。这也是 なら 在四种条件里位置特殊的原因——它同时承担了名词・な形容词的假定。</p>
+
+  <h3><span class="k">最小对立句</span>读出声，听差别</h3>
+  <div class="pair"><span class="jp">春になる<b>と</b>花が咲く</span><span class="note">自然规律，每次都会</span></div>
+  <div class="pair"><span class="jp">春になっ<b>たら</b>花が咲く</span><span class="note">到了春天就…（口语，没“必然”味）</span></div>
+  <div class="pair"><span class="jp">安けれ<b>ば</b>買う</span><span class="note">假定价格条件（还没看到价）</span></div>
+  <div class="pair"><span class="jp">安かっ<b>たら</b>買う</span><span class="note">去了发现便宜就买（先有“看到”这件事）</span></div>
+  <div class="pair"><span class="jp">日本に行く<b>なら</b>京都も見て</span><span class="note">承接你的计划（你要去的话）</span></div>
+  <div class="pair"><span class="jp">日本に行っ<b>たら</b>京都も見た</span><span class="note">我去了之后才…（自己的经历）</span></div>
+  <div class="pair"><span class="jp">寒い<b>から</b>窓を閉める</span><span class="note">我觉得冷，主观</span></div>
+  <div class="pair"><span class="jp">寒い<b>ので</b>窓を閉めます</span><span class="note">客观陈述，听着更柔和</span></div>
+
+  <h3><span class="k">补讲</span>两个容易漏的例外</h3>
+  <div class="pit">
+    <b>ば 的后项限制有固定例外：</b><span class="jp">～ばいい</span>（建议）、<span class="jp">～ばよかった</span>（后悔）是成熟的说法。<br>
+    <span class="yes">✓</span> <span class="jp">もっと早く来れ<b>ば</b>よかった</span>　<span class="yes">✓</span> <span class="jp">先生に聞け<b>ば</b>いい</span>
+  </div>
+  <div class="pit">
+    <b>と 的后项限制也有例外：</b>后项是<b>同一主体</b>的意志时可以接。<br>
+    <span class="yes">✓</span> <span class="jp">家に着く<b>と</b>、すぐ宿題をやった</span>（同一主体的连续动作）
+  </div>
+
+  <h3><span class="k">误判记录</span>你在这族摔过的</h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
+    <tr><td>11-25</td><td class="jp">4時まで<b>たら</b></td><td>名词性 + た形规则：应 <span class="jp">だったら</span></td></tr>
+    <tr><td>11-24</td><td>把“下课之后”读成“因为下课”</td><td>先判时间还是因果 → あとで</td></tr>
+    <tr><td>11-23</td><td>努力＋结果相反，差点用 ので</td><td>期待落空 → のに</td></tr>
+    <tr><td>11-26</td><td class="jp">のぼりたかった<b>から</b>、できて</td><td>“想”不是“能”的原因 → て形接情感</td></tr>
+  </table>
+</section>
+
+<!-- ============ 族 2 ============ -->
+<section id="f2">
+  <h2><span class="num">②</span>句尾语气族<span class="tag">11-23 / 11-24 / 11-26</span></h2>
+  <p class="lead">这一族被拆在最多次：11-23 讲一半，11-26 又讲一遍。<br>
+  顺序：<b>先看成员释义</b> → 判据（信息来源）→ 两条轴 → 对立句。</p>
+
+  <h3><span class="k">成员释义</span>每个是什么、怎么接、举个最短的例</h3>
+  <table class="gloss">
+    <tr><th style="width:20%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">でしょう</td><td>大概…吧（<b>推断</b>，把握七八成）<span class="sub2">普通形 ＋ でしょう（名词・な形<b>不加 だ</b>）</span><span class="ex jp">明日は雨<b>でしょう</b></span></td></tr>
+    <tr><td class="jp">かもしれない</td><td>也许…（推断，把握<b>五成以下</b>）<span class="sub2">普通形 ＋ かもしれない（口语 かも）</span><span class="ex jp">雨<b>かもしれない</b></span></td></tr>
+    <tr><td class="jp">はずだ</td><td>应该…（<b>有依据的推断</b>，按理说）<span class="sub2">普通形 ＋ はずだ</span><span class="ex jp">もう着いた<b>はずだ</b></span></td></tr>
+    <tr><td class="jp">そうだ</td><td><b>听说</b>（转述别人的话）<span class="sub2">普通形 ＋ そうだ</span><span class="ex jp">雨が降る<b>そうだ</b></span></td></tr>
+    <tr><td class="jp">らしい</td><td>好像…（<b>听来的＋客观迹象</b>）<span class="sub2">普通形 ＋ らしい</span><span class="ex jp">雨が降る<b>らしい</b></span></td></tr>
+    <tr><td class="jp">ようだ</td><td>好像…（<b>自己观察推断</b>，书面）<span class="sub2">普通形 ＋ ようだ（な形 ＋ な＋ようだ）</span><span class="ex jp">降った<b>ようだ</b></span></td></tr>
+    <tr><td class="jp">みたいだ</td><td>好像…（自己观察，<b>口语</b>）<span class="sub2">普通形 ＋ みたいだ（な形・名词直接接）</span><span class="ex jp">雨<b>みたい</b></span></td></tr>
+    <tr><td class="jp">んです</td><td>（<b>说明情况</b>，不是推测）＝ のです<span class="sub2">普通形 ＋ んです（名词・な形 ＋ なんです）</span><span class="ex jp">明日は試験<b>なんです</b></span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先问“我怎么知道的”</h3>
+  <div class="key">
+    <b>我看出来的？别人说的？还是推出来的？</b><br>
+    看出来→ようだ／みたいだ｜别人说→そうだ・らしい｜推出来→でしょう・かもしれない・はずだ｜<b>说明</b>→んです
+  </div>
+
+  <h3><span class="k">按信息来源排</span>两条轴：谁说的 × 多确定</h3>
+  <table>
+    <tr><th style="width:22%">形式</th><th style="width:34%">信息来源</th><th>把握</th></tr>
+    <tr><td class="jp"><b>でしょう</b></td><td>自己推断</td><td>七八成</td></tr>
+    <tr><td class="jp"><b>かもしれない</b></td><td>自己推断</td><td>五成以下</td></tr>
+    <tr><td class="jp"><b>はずだ</b></td><td>自己推断（有依据、按理说）</td><td>高</td></tr>
+    <tr><td class="jp"><b>そうだ</b></td><td>别人说的（纯转述）</td><td>—</td></tr>
+    <tr><td class="jp"><b>らしい</b></td><td>听来的＋客观迹象</td><td>中</td></tr>
+    <tr><td class="jp"><b>ようだ</b></td><td>自己观察（书面）</td><td>中</td></tr>
+    <tr><td class="jp"><b>みたいだ</b></td><td>自己观察（口语）</td><td>中</td></tr>
+    <tr><td class="jp"><b>んです</b></td><td><b>说明</b>情况，不推测</td><td>—</td></tr>
+  </table>
+  <p class="muted">例文在上面的释义表里，这里只看两条轴：<b>信息来源</b>决定用哪一族，<b>把握</b>决定强的还是弱的。</p>
+
+  <div class="pit">
+    <b>そうだ 的两副面孔，只差一个尾巴：</b><br>
+    <span class="jp">おいし<b>そう</b>だ</span>＝看起来好吃（词干）　／　<span class="jp">おいし<b>い</b>そうだ</span>＝听说好吃（完整形）
+  </div>
+
+  <div class="key">
+    <b>推测副词只能配推测：</b><span class="jp">きっと</span>・<span class="jp">たぶん</span>・<span class="jp">おそらく</span> ＋ でしょう／はずだ／にちがいない／と思う。<br>
+    <span class="no">✗</span> <span class="jp">きっと来る<b>んです</b></span>（んです 是说明，不是猜）
+  </div>
+
+  <h3><span class="k">最小对立句</span></h3>
+  <div class="pair"><span class="jp">雨が降る<b>でしょう</b></span><span class="note">我推断（看不出实据）</span></div>
+  <div class="pair"><span class="jp">雨が降る<b>らしい</b></span><span class="note">听说，而且外面确实阴了</span></div>
+  <div class="pair"><span class="jp">雨が降った<b>ようだ</b></span><span class="note">我自己看到地面湿了</span></div>
+  <div class="pair"><span class="jp">明日は試験<b>なんです</b></span><span class="note">我向你说明情况（不是猜）</span></div>
+  <div class="pair"><span class="jp">彼は来る<b>はずだ</b></span><span class="note">按计划、按理该来</span></div>
+  <div class="pair"><span class="jp">彼は来る<b>そうだ</b></span><span class="note">听别人说他要来</span></div>
+
+  <h3><span class="k">误判记录</span></h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
+    <tr><td>11-26</td><td class="jp">きっと よろこぶ<b>んです</b></td><td><span class="jp">きっと</span> 只能配推测 → でしょう</td></tr>
+    <tr><td>11-23<br>11-26</td><td>そうだ 的两种混着记，<b>同一处错了两天</b></td><td>看尾巴：在＝听说，没了＝看起来（入口没固化，本周重点）</td></tr>
+  </table>
+</section>
+
+<!-- ============ 族 3 ============ -->
+<section id="f3">
+  <h2><span class="num">③</span>助词多义族<span class="tag">11-22 / 11-23 / 11-24 / 11-26</span></h2>
+  <p class="lead">助词不是“一个词一个意思”，是“一个词好几副面孔”。<br>
+  顺序：<b>先记住每个助词的核心意象</b> → 判据（谓语词性）→ 分义项的表 → 对立句。</p>
+
+  <h3><span class="k">核心意象</span>六个助词各一句话</h3>
+  <table class="gloss">
+    <tr><th style="width:20%">助词</th><th>核心意象（记住这一句，义项自己会长出来）</th></tr>
+    <tr><td class="jp">に</td><td><b>指向一个“点”</b>：时间点（3時に）、场所点（部屋にある）、对象点（先生に聞く）、结果点（先生になる）<span class="sub2">用途（料理に使う）和评价基准（買い物に便利）也是“点”——都是把某件事钉在一个坐标上。</span></td></tr>
+    <tr><td class="jp">で</td><td><b>划定一个“范围／手段”</b>：用什么（ペンで）、在哪儿（公園で）、因为什么（風邪で）、什么材料（木で）<span class="sub2">都是“在这个框里动作发生”。</span></td></tr>
+    <tr><td class="jp">を</td><td><b>动作作用的对象</b>；动词是移动时，标<b>经过・离开的场所</b><span class="sub2">空を飛ぶ、公園を歩く、家を出る——不是“作用于”，而是“穿过／离开”。</span></td></tr>
+    <tr><td class="jp">が</td><td><b>新信息、主语</b><span class="sub2">第一次出场的东西（二番のバスが来ますよ）；从句里的主语必须用它。</span></td></tr>
+    <tr><td class="jp">は</td><td><b>已知话题</b><span class="sub2">双方已经知道的东西；不能进从句表主题（对比性的 は 除外）。</span></td></tr>
+    <tr><td class="jp">も</td><td><b>同类追加“也”</b>；疑问词＋も 时表<b>“全部／全部不”</b><span class="sub2">看句尾：肯定＝都，否定＝都不。</span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先判谓语，再判名词角色</h3>
+  <div class="key">
+    <b>谓语是动词还是形容词？</b>动词 → 找对象（を）／场所（で）／方向（に）<br>
+    <b>谓语是形容词？</b>→ 找评价基准（に）／主题（は）／主语（が）
+  </div>
+
+  <h3><span class="k">义项 ①</span>に：七个用法</h3>
+  <table>
+    <tr><th style="width:22%">用法</th><th>例</th></tr>
+    <tr><td>时点</td><td class="jp">3時<b>に</b>会う</td></tr>
+    <tr><td>存在场所</td><td class="jp">部屋<b>に</b>ある</td></tr>
+    <tr><td>目的地</td><td class="jp">日本<b>に</b>行く</td></tr>
+    <tr><td>对象</td><td class="jp">先生<b>に</b>聞く</td></tr>
+    <tr><td><b>用途</b></td><td class="jp">料理<b>に</b>使う</td></tr>
+    <tr><td><b>评价基准</b></td><td class="jp">買い物<b>に</b>便利</td></tr>
+    <tr><td>变化结果</td><td class="jp">先生<b>に</b>なる</td></tr>
+  </table>
+
+  <h3><span class="k">义项 ②</span>で：五个用法</h3>
+  <table>
+    <tr><th style="width:22%">用法</th><th>例</th></tr>
+    <tr><td>手段・工具</td><td class="jp">ペン<b>で</b>書く</td></tr>
+    <tr><td>动作场所</td><td class="jp">公園<b>で</b>遊ぶ</td></tr>
+    <tr><td>原因</td><td class="jp">風邪<b>で</b>休む</td></tr>
+    <tr><td>材料（<b>看得出</b>原形）</td><td class="jp">木<b>で</b>机を作る</td></tr>
+    <tr><td>状态・范围</td><td class="jp">一人<b>で</b>行く</td></tr>
+  </table>
+
+  <h3><span class="k">义项 ③</span>を：三个用法</h3>
+  <table>
+    <tr><th style="width:22%">用法</th><th>例</th></tr>
+    <tr><td>宾语</td><td class="jp">本<b>を</b>読む</td></tr>
+    <tr><td><b>经过的场所</b></td><td class="jp">空<b>を</b>飛ぶ、公園<b>を</b>歩く</td></tr>
+    <tr><td><b>出发点</b></td><td class="jp">家<b>を</b>出る</td></tr>
+  </table>
+
+  <div class="pit">
+    <b>を 不一定是宾语。</b>「空を飛ぶ」「公園を歩く」「家を出る」里它是<b>经过・离开的场所</b>——<br>
+    因为这类动词（飛ぶ・歩く・出る）是<b>移动</b>，不是“作用于某物”。
+  </div>
+
+  <h3><span class="k">义项 ④</span>も：四个用法</h3>
+  <table>
+    <tr><th style="width:26%">用法</th><th style="width:26%">条件</th><th>例</th></tr>
+    <tr><td>也</td><td>名词＋も</td><td class="jp">私<b>も</b>行く</td></tr>
+    <tr><td><b>都</b>（全部）</td><td>疑问词＋も＋<b>肯定</b></td><td class="jp">どちら<b>も</b>強い、だれ<b>も</b>知っている</td></tr>
+    <tr><td>竟然（数量之多）</td><td>数量词＋も</td><td class="jp">3時間<b>も</b>待った</td></tr>
+    <tr><td>完全不</td><td>疑问词／最小量＋も＋<b>否定</b></td><td class="jp">1円<b>も</b>ない、だれ<b>も</b>来ない</td></tr>
+  </table>
+
+  <h3><span class="k">义项 ⑤</span>が 与 は：分工</h3>
+  <table>
+    <tr><th style="width:22%"></th><th style="width:34%">が</th><th>は</th></tr>
+    <tr><td>作用</td><td><b>新信息・主语</b></td><td><b>已知话题</b></td></tr>
+    <tr><td>例</td><td class="jp">二番のバス<b>が</b>来ますよ</td><td class="jp">この本<b>は</b>面白い</td></tr>
+    <tr><td>从句里</td><td class="jp"><span class="yes">✓</span> 木村さん<b>が</b>着ていたシャツ</td><td>表主题的 は 不能用（对比性的 は 除外）</td></tr>
+  </table>
+
+  <h3><span class="k">最小对立句</span></h3>
+  <div class="pair"><span class="jp">料理<b>に</b>使う野菜</span><span class="note">用途：用来做菜的蔬菜</span></div>
+  <div class="pair"><span class="jp">料理<b>を</b>使う</span><span class="note">对象：把菜用掉（语义不同）</span></div>
+  <div class="pair"><span class="jp">木<b>で</b>机を作る</span><span class="note">看得到木头，物理加工</span></div>
+  <div class="pair"><span class="jp">木<b>から</b>紙を作る</span><span class="note">看不出木头了，化学变化</span></div>
+  <div class="pair"><span class="jp">空<b>を</b>飛ぶ</span><span class="note">经过的场所</span></div>
+  <div class="pair"><span class="jp">空<b>が</b>青い</span><span class="note">主语</span></div>
+
+  <h3><span class="k">误判记录</span></h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
+    <tr><td>11-26</td><td class="jp">料理<b>の</b>使う野菜</td><td>の 换成 が 读一遍 → 不通 → 改 に</td></tr>
+    <tr><td>11-24</td><td class="jp">買い物<b>を</b>便利</td><td>谓语是形容词 → に（评价基准）</td></tr>
+    <tr><td>11-23</td><td class="jp">牛乳<b>が</b>作られます</td><td>材料：看不出原形 → から</td></tr>
+  </table>
+</section>
+
+<!-- ============ 台账 ============ -->
+<section id="wrong">
+  <h2><span class="num">④</span>错题台账<span class="tag">按错因，不按日期</span></h2>
+  <p class="lead">不重写讲解，只加行。看哪一列在涨，就知道该补哪族。</p>
+
+  <table>
+    <tr><th style="width:30%">错因类型</th><th style="width:10%">已确认</th><th>出现过的地方</th></tr>
+    <tr><td><b>① 接续没验</b>（塞得进去就选）</td><td>1</td><td>11-25 <span class="jp">4時まで<b>たら</b></span></td></tr>
+    <tr><td><b>② 句尾条件没看</b>（副词／语气）</td><td>2</td><td>11-26 <span class="jp">きっと＋んです</span>；11-23 <span class="jp">すっかり</span></td></tr>
+    <tr><td><b>③ 助词没回本义</b></td><td>3</td><td>11-26 <span class="jp">料理の使う</span>；11-24 <span class="jp">買い物を便利</span>；11-23 <span class="jp">牛乳が作られます</span></td></tr>
+    <tr><td><b>④ 主语／受益者判错</b></td><td>1</td><td>11-29 <span class="jp">てもらう</span></td></tr>
+    <tr><td><b>⑤ 时态没对齐</b></td><td>1</td><td>11-26 <span class="jp">よろこんだようです</span></td></tr>
+  </table>
+
+  <p class="muted">以上只补了能确认的旧账；本表从 11-30 起按次累加，每错一次加一行。</p>
+
+  <div class="key">
+    <b>读法：</b>某一类累计到 3 次，说明那一族还没固化——别继续刷题，先把那一族的对照表读三遍，再用最小对立句自测。
+  </div>
+</section>
+
+<!-- ============ 怎么用 ============ -->
+<section id="how">
+  <h2><span class="num">⑤</span>怎么用<span class="tag">节奏</span></h2>
+
+  <table>
+    <tr><th style="width:22%">频率</th><th style="width:40%">读什么</th><th>用时</th></tr>
+    <tr><td><b>每天</b></td><td>判断入口卡（第 00 节整页）</td><td>2 分钟</td></tr>
+    <tr><td><b>每周</b></td><td>挑台账里次数最多的一族</td><td>15 分钟</td></tr>
+    <tr><td><b>每月</b></td><td>看错题台账的分布</td><td>5 分钟</td></tr>
+    <tr><td><b>考前 1 个月</b></td><td>只读入口卡 ＋ 台账</td><td>每天 5 分钟</td></tr>
+  </table>
+
+  <div class="key">
+    <b>入口卡是唯一需要每天见的东西。</b>族手册按需查，日文件基本不回看——它们是给这里供料的。
+  </div>
+
+  <h3>还没做的 7 族</h3>
+  <p class="muted">授受 ／ て形副动词 ／ 形式名词 ／ 修饰与语序 ／ 变化与程度 ／ 推量副词 ／ 时间与范围</p>
+  <p class="muted">这 3 族看完觉得方向对，就按同一套模板补：<b>成员释义 → 判据 → 对照表 → 最小对立句 → 误判记录</b>。</p>
+
+  <div class="key">
+    <b>两种查法：</b><br>
+    忘了<b>意思</b> → 看每族开头的<b>释义表</b>（形式／意思／接续／例），不用再去翻资料。<br>
+    知道意思但<b>分不清</b> → 看<b>判据</b>和<b>最小对立句</b>。
+  </div>
+</section>
+
+<footer>
+  这一页是主力文档：每天 2 分钟入口卡，每周一族对照表。<br>
+  日文件（2026-11-xx.html）只作为原材料，不需要反复读。
+</footer>
+
+</div>
+</body>
+</html>

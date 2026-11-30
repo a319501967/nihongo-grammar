@@ -17,12 +17,18 @@ git add -A
 if git diff --cached --quiet; then
   echo "· 没有新内容，跳过提交"
 else
-  # 用最新那份页面的日期做提交信息，避免隔天补推时日期错位
-  LATEST="$(ls -1 [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].html 2>/dev/null | sort | tail -1)"
-  STAMP="${LATEST%.html}"
-  [ -z "$STAMP" ] && STAMP="$(date +%Y-%m-%d)"
-  git commit -q -m "更新 ${STAMP} 语法复习"
-  echo "· 已提交 $(git rev-parse --short HEAD)"
+  # 提交信息按"这次到底改了什么"来写，而不是一律按当天日期
+  CHANGED="$(git diff --cached --name-only)"
+  DATED="$(printf '%s\n' "$CHANGED" | grep -E '^20[0-9]{2}-[0-9]{2}-[0-9]{2}\.html$' | sort | tail -1)"
+  if [ -n "$DATED" ]; then
+    MSG="更新 ${DATED%.html} 语法复习"
+  elif printf '%s\n' "$CHANGED" | grep -q '^00_'; then
+    MSG="更新 语法地图"
+  else
+    MSG="维护：$(printf '%s\n' "$CHANGED" | head -3 | tr '\n' ' ')"
+  fi
+  git commit -q -m "$MSG"
+  echo "· 已提交 $(git rev-parse --short HEAD)（${MSG}）"
 fi
 
 # ---------- 3. 准备凭据 ----------

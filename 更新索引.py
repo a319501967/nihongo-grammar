@@ -18,6 +18,7 @@ from datetime import datetime
 
 ROOT = Path(__file__).resolve().parent
 PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}\.html$")
+PIN_PATTERN = re.compile(r"^00_.*\.html$")
 
 WEEKDAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
@@ -34,15 +35,17 @@ def grab(text: str, pattern: str) -> str:
 
 def collect():
     items = []
+    pin = None
     for p in ROOT.glob("*.html"):
-        if not PATTERN.match(p.name):
+        is_pin = bool(PIN_PATTERN.match(p.name))
+        if not (is_pin or PATTERN.match(p.name)):
             continue
         raw = p.read_text(encoding="utf-8", errors="ignore")
         title = grab(raw, r"<h1[^>]*>(.*?)</h1>") or "日语语法复习"
         sub = grab(raw, r'<div class="sub"[^>]*>(.*?)</div>')
         sections = len(re.findall(r"<section\b", raw))
         drills = len(re.findall(r"<details\b", raw))
-        items.append({
+        it = {
             "date": p.stem,
             "file": p.name,
             "title": title,
@@ -50,9 +53,15 @@ def collect():
             "sections": sections,
             "drills": drills,
             "size": p.stat().st_size,
-        })
+            "pin": is_pin,
+        }
+        if is_pin:
+            if pin is None:
+                pin = it
+        else:
+            items.append(it)
     items.sort(key=lambda x: x["date"], reverse=True)
-    return items
+    return pin, items
 
 
 def weekday_of(date_str: str) -> str:
@@ -62,7 +71,7 @@ def weekday_of(date_str: str) -> str:
         return ""
 
 
-def render(items) -> str:
+def render(items, pin=None) -> str:
     if items:
         cards = []
         for it in items:
@@ -98,6 +107,29 @@ def render(items) -> str:
         latest_hint = f'<a class="jump" href="{html.escape(latest["file"])}">直接看最近一份（{latest["date"]}）→</a>'
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    pin_html = ""
+    if pin:
+        pmeta = []
+        if pin["sections"]:
+            pmeta.append(f"{pin['sections']} 节")
+        if pin["drills"]:
+            pmeta.append(f"{pin['drills']} 处折叠")
+        pmeta.append(f"{pin['size'] / 1024:.0f} KB")
+        psub = f'<div class="topic">{html.escape(pin["sub"])}</div>' if pin["sub"] else ""
+        pin_html = f"""<a class="row pin" href="{html.escape(pin['file'])}">
+      <div class="date">
+        <span class="d">主文档</span>
+        <span class="w">每天读</span>
+      </div>
+      <div class="body">
+        <div class="name">{html.escape(pin['title'])}</div>
+        {psub}
+        <div class="meta">{' · '.join(pmeta)}</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    """
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -146,6 +178,10 @@ def render(items) -> str:
   .meta{{font-size:12.5px;color:var(--ink-3);margin-top:4px;font-variant-numeric:tabular-nums;}}
   .arrow{{flex:0 0 auto;color:var(--ink-3);font-size:16px;}}
   .row:hover .arrow{{color:var(--accent);}}
+  .row.pin{{border-color:var(--accent);background:var(--accent-soft);margin-bottom:6px;}}
+  .row.pin .date{{border-right-color:#c9dcd8;}}
+  .row.pin .d{{color:var(--accent);}}
+  .row.pin .arrow{{color:var(--accent);}}
   .empty{{padding:34px;text-align:center;color:var(--ink-3);background:var(--card);border:1px dashed var(--line);border-radius:6px;}}
   code{{background:#f0ede6;padding:1px 5px;border-radius:3px;font-family:"SF Mono",Menlo,monospace;font-size:13px;}}
   footer{{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;}}
@@ -180,6 +216,7 @@ def render(items) -> str:
     {latest_hint}
   </div>
 
+  {pin_html}
   {body}
 
   <footer>
@@ -193,9 +230,9 @@ def render(items) -> str:
 
 
 def main():
-    items = collect()
+    pin, items = collect()
     out = ROOT / "index.html"
-    new = render(items)
+    new = render(items, pin)
 
     # 内容没变就不重写（时间戳那行不算变化），避免 git 里留下无意义的空提交
     if out.exists():
@@ -206,6 +243,8 @@ def main():
 
     out.write_text(new, encoding="utf-8")
     print(f"已生成 {out}")
+    if pin:
+        print(f"主文档：{pin['file']}")
     print(f"收录 {len(items)} 份：" + ("、".join(i["date"] for i in items) if items else "无"))
 
 

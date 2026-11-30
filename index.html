@@ -45,6 +45,10 @@
   .meta{font-size:12.5px;color:var(--ink-3);margin-top:4px;font-variant-numeric:tabular-nums;}
   .arrow{flex:0 0 auto;color:var(--ink-3);font-size:16px;}
   .row:hover .arrow{color:var(--accent);}
+  .row.pin{border-color:var(--accent);background:var(--accent-soft);margin-bottom:6px;}
+  .row.pin .date{border-right-color:#c9dcd8;}
+  .row.pin .d{color:var(--accent);}
+  .row.pin .arrow{color:var(--accent);}
   .empty{padding:34px;text-align:center;color:var(--ink-3);background:var(--card);border:1px dashed var(--line);border-radius:6px;}
   code{background:#f0ede6;padding:1px 5px;border-radius:3px;font-family:"SF Mono",Menlo,monospace;font-size:13px;}
   footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;}
@@ -79,6 +83,19 @@
     <a class="jump" href="2026-11-26.html">直接看最近一份（2026-11-26）→</a>
   </div>
 
+  <a class="row pin" href="00_语法地图.html">
+      <div class="date">
+        <span class="d">主文档</span>
+        <span class="w">每天读</span>
+      </div>
+      <div class="body">
+        <div class="name">语法地图</div>
+        <div class="topic">判断入口卡 ＋ 语法族对照 ｜ 2026-11-30 建，含 3 族样板（余下 7 族待补）</div>
+        <div class="meta">6 节 · 34 KB</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    
   <div class="list">
       <a class="row" href="2026-11-26.html">
         <div class="date">
@@ -132,7 +149,7 @@
 
   <footer>
     新增一天的流程：把复习页存成 <code>YYYY-MM-DD.html</code> 放进本文件夹 → 在本目录运行 <code>python3 更新索引.py</code>。<br>
-    索引生成于 2026-11-27 12:47
+    索引生成于 2026-11-30 13:32
   </footer>
 </div>
 </body>
