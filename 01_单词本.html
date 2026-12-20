@@ -88,7 +88,8 @@
 
   .empty{padding:34px;text-align:center;color:var(--ink-3);background:var(--card);border:1px dashed var(--line);border-radius:6px;}
   .none{display:none;}
-  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;}
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;overflow-wrap:anywhere;}
+  .ex .jp,.ex .kna,.ex .zh,.note,.mean{overflow-wrap:anywhere;}
   code{background:#f0ede6;padding:1px 5px;border-radius:3px;font-family:"SF Mono",Menlo,monospace;font-size:12.5px;}
 
   @media (max-width:640px){
@@ -126,11 +127,11 @@
 <div class="tools">
   <input id="q" type="search" placeholder="搜 汉字 / 假名 / 中文意思 / 例句…" autocomplete="off">
   <div class="hint">音调颜色：<b style="color:var(--accent)">高</b> 与 <b style="color:var(--ink-2)">低</b> 按拍标出；数字＝音调核（⓪ 平板，① 頭高，…）</div>
-  <div class="chips"><a href="#g-他">他</a></div>
+  <div class="chips"><a href="#g-か">か</a></div>
 </div>
 
-<div class="group" id="g-他">
-<h2><span class="num">他</span>1 词</h2>
+<div class="group" id="g-か">
+<h2><span class="num">か</span>1 词</h2>
 <article class="entry" data-k="学校 がっこう 学校 毎朝、歩いて学校へ行きます。">
   <div class="head">
     <span class="w">学校</span><span class="ac">⓪</span><span class="kna">がっこう</span><span class="pos">名</span><span class="date"></span>
@@ -145,7 +146,7 @@
 <footer>
   加词：把单词或句子发我 → 在 <code>单词本.tsv</code> 追加一行 → 跑 <code>python3 生成单词本.py</code>（<code>发布.sh</code> 会自动跑）。<br>
   音调数字：0＝平板（后续助词也高）；1＝頭高（第一拍高后降）；拍数＝尾高（最后一拍高，后续助词降）；其余＝中高（第 N 拍后降）。<br>
-  生成于 2026-12-20 13:11
+  生成于 2026-12-20 13:12
 </footer>
 </div>
 

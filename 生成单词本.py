@@ -20,6 +20,7 @@ import csv
 import html
 import re
 import sys
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -44,10 +45,10 @@ ROWS = [
 ]
 
 # 浊音 / 半浊音 → 清音，用来归属行
-DAKUTEN = str.maketrans(
+DAKUTEN = dict(zip(
     "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ",
     "かきくけこさしすせそたちつてとはひふへほはひふへほ",
-)
+))
 
 SMALL = set("ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ")
 CIRCLED = "⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮"
@@ -138,10 +139,11 @@ def load():
                 continue
             rec = {c: "" for c in COLUMNS}
             for i, val in enumerate(raw):
+                val = unicodedata.normalize("NFC", val.strip())
                 if i < len(header):
-                    rec[header[i]] = val.strip()
+                    rec[header[i]] = val
                 elif i < len(COLUMNS):
-                    rec[COLUMNS[i]] = val.strip()
+                    rec[COLUMNS[i]] = val
             if not rec["单词"]:
                 continue
             if not rec["读音"]:
@@ -321,7 +323,8 @@ def build_html(rows):
 
   .empty{{padding:34px;text-align:center;color:var(--ink-3);background:var(--card);border:1px dashed var(--line);border-radius:6px;}}
   .none{{display:none;}}
-  footer{{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;}}
+  footer{{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;overflow-wrap:anywhere;}}
+  .ex .jp,.ex .kna,.ex .zh,.note,.mean{{overflow-wrap:anywhere;}}
   code{{background:#f0ede6;padding:1px 5px;border-radius:3px;font-family:"SF Mono",Menlo,monospace;font-size:12.5px;}}
 
   @media (max-width:640px){{
