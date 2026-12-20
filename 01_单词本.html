@@ -119,21 +119,44 @@
 <div class="wrap">
 <header class="title">
   <h1>单词本</h1>
-  <div class="sub">给词 / 讲句子 → 记一条：读音 ＋ 音调数字 ＋ 例句 ｜ 共 0 词</div>
+  <div class="sub">给词 / 讲句子 → 记一条：读音 ＋ 音调数字 ＋ 例句 ｜ 共 2 词</div>
 </header>
 
 <div class="tools">
   <input id="q" type="search" placeholder="搜 汉字 / 假名 / 中文意思 / 例句…" autocomplete="off">
   <div class="hint">音调颜色：<b style="color:var(--accent)">高</b> 与 <b style="color:var(--ink-2)">低</b> 按拍标出；数字＝音调核（⓪ 平板，① 頭高，…）</div>
-  <div class="chips"></div>
+  <div class="chips"><a href="#g-た">た</a><a href="#g-な">な</a></div>
 </div>
 
-<div class="empty">还没有词。<br>把单词或句子发我，我记进来。</div>
+<div class="group" id="g-た">
+<h2><span class="num">た</span>1 词</h2>
+<article class="entry" data-k="登山 とざん 登山 初めて登山をしたとき、山の上からの景色を見て、感動した。">
+  <div class="head">
+    <span class="w">登山</span><span class="ac">①</span><span class="kna">とざん</span><span class="pos">名</span>
+  </div>
+  <div class="pitch"><span class="mo hi"><span class="m">と</span><span class="t">高</span></span><span class="mo lo"><span class="m">ざ</span><span class="t">低</span></span><span class="mo lo"><span class="m">ん</span><span class="t">低</span></span><span class="ptype">① 頭高（第一拍高，之后降）</span></div>
+  <div class="mean">登山</div>
+  <div class="ex"><div class="jp">初めて登山をしたとき、山の上からの景色を見て、感動した。</div><div class="kna">はじめてとざんをしたとき、やまのうえからのけしきをみて、かんどうした。</div><div class="zh">第一次去登山时，看到从山上望去的景色，感动了。</div></div>
+  <div class="note">音调 1（頭高）｜也有人读 0（平板）｜你给的题</div>
+</article>
+</div>
+<div class="group" id="g-な">
+<h2><span class="num">な</span>1 词</h2>
+<article class="entry" data-k="眺め ながめ 景色、景致（望出去的风景） 初めて登山をしたとき、山の上からの景色を見て、「なんてきれいな眺めなんだろう」と感動した。">
+  <div class="head">
+    <span class="w">眺め</span><span class="ac">③</span><span class="kna">ながめ</span><span class="pos">名</span>
+  </div>
+  <div class="pitch"><span class="mo lo"><span class="m">な</span><span class="t">低</span></span><span class="mo hi"><span class="m">が</span><span class="t">高</span></span><span class="mo hi"><span class="m">め</span><span class="t">高</span></span><span class="ptype">③ 尾高（最后一拍高，后续助词降）</span></div>
+  <div class="mean">景色、景致（望出去的风景）</div>
+  <div class="ex"><div class="jp">初めて登山をしたとき、山の上からの景色を見て、「なんてきれいな眺めなんだろう」と感動した。</div><div class="kna">はじめてとざんをしたとき、やまのうえからのけしきをみて、なんてきれいながめなんだろうとかんどうした。</div><div class="zh">第一次去登山时，看到山上望出去的景色，感叹「多么美的景致啊」。</div></div>
+  <div class="note">音调 3（尾高，后续助词降）｜题里句型：なんて＋きれいな＋眺め＋なんだろう</div>
+</article>
+</div>
 
 <footer>
   加词：把单词或句子发我 → 在 <code>单词本.tsv</code> 追加一行 → 跑 <code>python3 生成单词本.py</code>（<code>发布.sh</code> 会自动跑）。<br>
   音调数字：0＝平板（后续助词也高）；1＝頭高（第一拍高后降）；拍数＝尾高（最后一拍高，后续助词降）；其余＝中高（第 N 拍后降）。<br>
-  生成于 2026-12-20 13:15
+  生成于 2026-12-20 13:17
 </footer>
 </div>
 
