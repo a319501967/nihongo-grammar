@@ -18,7 +18,12 @@ from datetime import datetime
 
 ROOT = Path(__file__).resolve().parent
 PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}\.html$")
-PIN_PATTERN = re.compile(r"^00_.*\.html$")
+PIN_PATTERN = re.compile(r"^0\d_.*\.html$")
+# 置顶卡左侧的小标签：按文件名前缀认
+PIN_LABEL = {
+    "00_": ("主文档", "每天读"),
+    "01_": ("单词本", "随查随记"),
+}
 
 WEEKDAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
@@ -35,7 +40,7 @@ def grab(text: str, pattern: str) -> str:
 
 def collect():
     items = []
-    pin = None
+    pins = []
     for p in ROOT.glob("*.html"):
         is_pin = bool(PIN_PATTERN.match(p.name))
         if not (is_pin or PATTERN.match(p.name)):
@@ -45,6 +50,7 @@ def collect():
         sub = grab(raw, r'<div class="sub"[^>]*>(.*?)</div>')
         sections = len(re.findall(r"<section\b", raw))
         drills = len(re.findall(r"<details\b", raw))
+        entries = len(re.findall(r'data-k="', raw))
         it = {
             "date": p.stem,
             "file": p.name,
@@ -52,16 +58,17 @@ def collect():
             "sub": sub,
             "sections": sections,
             "drills": drills,
+            "entries": entries,
             "size": p.stat().st_size,
             "pin": is_pin,
         }
         if is_pin:
-            if pin is None:
-                pin = it
+            pins.append(it)
         else:
             items.append(it)
+    pins.sort(key=lambda x: x["file"])
     items.sort(key=lambda x: x["date"], reverse=True)
-    return pin, items
+    return pins, items
 
 
 def weekday_of(date_str: str) -> str:
@@ -71,7 +78,7 @@ def weekday_of(date_str: str) -> str:
         return ""
 
 
-def render(items, pin=None) -> str:
+def render(items, pins=None) -> str:
     if items:
         cards = []
         for it in items:
@@ -109,18 +116,24 @@ def render(items, pin=None) -> str:
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     pin_html = ""
-    if pin:
+    for pin in (pins or []):
         pmeta = []
         if pin["sections"]:
             pmeta.append(f"{pin['sections']} 节")
         if pin["drills"]:
             pmeta.append(f"{pin['drills']} 处折叠")
+        if pin["entries"]:
+            pmeta.append(f"{pin['entries']} 词")
         pmeta.append(f"{pin['size'] / 1024:.0f} KB")
         psub = f'<div class="topic">{html.escape(pin["sub"])}</div>' if pin["sub"] else ""
-        pin_html = f"""<a class="row pin" href="{html.escape(pin['file'])}">
+        lab_a, lab_b = "置顶", ""
+        for key, (a, b) in PIN_LABEL.items():
+            if pin["file"].startswith(key):
+                lab_a, lab_b = a, b
+        pin_html += f"""<a class="row pin" href="{html.escape(pin['file'])}">
       <div class="date">
-        <span class="d">主文档</span>
-        <span class="w">每天读</span>
+        <span class="d">{lab_a}</span>
+        <span class="w">{lab_b}</span>
       </div>
       <div class="body">
         <div class="name">{html.escape(pin['title'])}</div>
@@ -230,9 +243,9 @@ def render(items, pin=None) -> str:
 
 
 def main():
-    pin, items = collect()
+    pins, items = collect()
     out = ROOT / "index.html"
-    new = render(items, pin)
+    new = render(items, pins)
 
     # 内容没变就不重写（时间戳那行不算变化），避免 git 里留下无意义的空提交
     if out.exists():
@@ -243,8 +256,8 @@ def main():
 
     out.write_text(new, encoding="utf-8")
     print(f"已生成 {out}")
-    if pin:
-        print(f"主文档：{pin['file']}")
+    for pin in pins:
+        print(f"置顶：{pin['file']}")
     print(f"收录 {len(items)} 份：" + ("、".join(i["date"] for i in items) if items else "无"))
 
 

@@ -10,6 +10,7 @@ TOKEN_FILE="$HOME/.config/nihongo-grammar/token"
 ASKPASS="$HOME/.config/nihongo-grammar/askpass.sh"
 
 # ---------- 1. 重建索引 ----------
+python3 生成单词本.py || { echo "✗ 单词本生成失败"; exit 1; }
 python3 更新索引.py || { echo "✗ 索引生成失败"; exit 1; }
 
 # ---------- 2. 提交 ----------
@@ -23,6 +24,7 @@ else
   PARTS=""
   [ -n "$DATED" ] && PARTS="${DATED%.html}"
   printf '%s\n' "$CHANGED" | grep -q '^00_' && PARTS="${PARTS:+$PARTS + }语法地图"
+  printf '%s\n' "$CHANGED" | grep -qE '^(01_|单词本\.tsv|生成单词本\.py)' && PARTS="${PARTS:+$PARTS + }单词本"
   if [ -n "$PARTS" ]; then
     MSG="更新 ${PARTS}"
   else
