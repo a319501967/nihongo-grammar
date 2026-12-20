@@ -9,9 +9,9 @@
     python3 生成单词本.py
 
 单词本.tsv 一行一个词，列（TAB 分隔）：
-    日期	单词	读音	音调	词性	意思	例句	例句读音	例句中文	备注
-后面几列可以留空。音调填数字（0＝平板，1＝頭高，…，拍数＝尾高），
-多个读法用 / 隔开、只取第一个数字画图。
+    单词	读音	音调	词性	意思	例句	例句读音	例句中文	备注
+后面几列可以留空（带上表头即可，不记录日期）。
+音调填数字（0＝平板，1＝頭高，…，拍数＝尾高），多个读法只取第一个数字画图。
 
 不需要安装任何第三方库。
 """
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 TSV = ROOT / "单词本.tsv"
 OUT = ROOT / "01_单词本.html"
 
-COLUMNS = ["日期", "单词", "读音", "音调", "词性", "意思", "例句", "例句读音", "例句中文", "备注"]
+COLUMNS = ["单词", "读音", "音调", "词性", "意思", "例句", "例句读音", "例句中文", "备注"]
 
 # 五十音行（第一列的假名决定这个词归到哪一行）
 ROWS = [
@@ -182,8 +182,6 @@ def render_entry(r):
 
     note_html = f'<div class="note">{esc(r["备注"])}</div>' if r["备注"] else ""
 
-    date_html = f'<span class="d">{esc(r["日期"][5:])}</span>' if r["日期"] else ""
-
     pos_html = f'<span class="pos">{esc(r["词性"])}</span>' if r["词性"] else ""
     acc_html = f'<span class="ac">{esc(accent_badge(acc))}</span>' if acc is not None else ""
 
@@ -191,7 +189,7 @@ def render_entry(r):
 
     return f"""<article class="entry" data-k="{esc(key)}">
   <div class="head">
-    <span class="w">{esc(word)}</span>{acc_html}<span class="kna">{esc(kana)}</span>{pos_html}<span class="date">{date_html}</span>
+    <span class="w">{esc(word)}</span>{acc_html}<span class="kna">{esc(kana)}</span>{pos_html}
   </div>
   {pitch_html}
   <div class="mean">{esc(r["意思"])}</div>
@@ -301,7 +299,6 @@ def build_html(rows):
   .entry .ac{{font-size:16px;font-weight:700;color:var(--accent);}}
   .entry .kna{{font-size:15px;color:var(--ink-2);}}
   .entry .pos{{font-size:11.5px;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:3px;font-weight:600;align-self:center;}}
-  .entry .date{{margin-left:auto;font-size:11.5px;color:var(--ink-3);font-family:"SF Mono",Menlo,monospace;}}
 
   .pitch{{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:8px 0 0;}}
   .mo{{display:inline-flex;flex-direction:column;align-items:center;min-width:24px;padding:1px 3px 2px;border-radius:3px;}}
@@ -334,7 +331,6 @@ def build_html(rows):
     header.title .sub{{font-size:12px;word-break:break-word;}}
     .entry{{padding:12px 13px 11px;}}
     .entry .w{{font-size:20px;}}
-    .entry .date{{margin-left:0;}}
     .mo{{min-width:21px;padding:1px 2px 2px;}}
     .ptype{{width:100%;margin-left:0;padding:2px 0 0;}}
   }}
@@ -379,8 +375,12 @@ def build_html(rows):
   var q=document.getElementById('q');
   var entries=[].slice.call(document.querySelectorAll('.entry'));
   var groups=[].slice.call(document.querySelectorAll('.group'));
+  function norm(s){{
+    return s.replace(/[\u30a1-\u30f6]/g,function(c){{return String.fromCharCode(c.charCodeAt(0)-0x60);}}).toLowerCase();
+  }}
+  entries.forEach(function(e){{e.setAttribute('data-k',norm(e.getAttribute('data-k')));}});
   function run(){{
-    var k=q.value.trim().toLowerCase();
+    var k=norm(q.value.trim());
     var shown=0;
     entries.forEach(function(e){{
       var hit=!k||e.getAttribute('data-k').indexOf(k)>=0;
@@ -390,7 +390,6 @@ def build_html(rows):
     groups.forEach(function(g){{
       g.classList.toggle('none',!g.querySelector('.entry:not(.none)'));
     }});
-    document.body.classList.toggle('searching',!!k);
   }}
   q.addEventListener('input',run);
 }})();

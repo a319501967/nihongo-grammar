@@ -124,6 +124,8 @@ def render(items, pins=None) -> str:
             pmeta.append(f"{pin['drills']} 处折叠")
         if pin["entries"]:
             pmeta.append(f"{pin['entries']} 词")
+        elif pin["file"].startswith("01_"):
+            pmeta.append("还没有词")
         pmeta.append(f"{pin['size'] / 1024:.0f} KB")
         psub = f'<div class="topic">{html.escape(pin["sub"])}</div>' if pin["sub"] else ""
         lab_a, lab_b = "置顶", ""
@@ -149,7 +151,7 @@ def render(items, pins=None) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>日语语法复习 · 归档目录</title>
+<title>日语复习 · 归档目录</title>
 <style>
   :root{{
     --ink:#23201c; --ink-2:#5b544c; --ink-3:#8a8177;
@@ -182,7 +184,7 @@ def render(items, pins=None) -> str:
     transition:border-color .15s, transform .15s;
   }}
   .row:hover{{border-color:var(--accent);transform:translateX(2px);}}
-  .date{{flex:0 0 96px;text-align:center;border-right:1px solid var(--line);padding-right:14px;}}
+  .date{{flex:0 0 108px;text-align:center;border-right:1px solid var(--line);padding-right:12px;}}
   .date .d{{display:block;font-family:"SF Mono",Menlo,monospace;font-size:14.5px;font-weight:700;letter-spacing:.3px;}}
   .date .w{{display:block;font-size:12px;color:var(--ink-3);margin-top:1px;}}
   .body{{flex:1 1 auto;min-width:0;}}
@@ -220,8 +222,8 @@ def render(items, pins=None) -> str:
 <body>
 <div class="wrap">
   <header>
-    <h1>日语语法复习 · 归档</h1>
-    <div class="sub">每天一份，按日期倒序 · 文件夹：~/Documents/日语语法</div>
+    <h1>日语复习 · 归档</h1>
+    <div class="sub">语法地图、单词本置顶 · 每天一份语法总结，按日期倒序 · 文件夹：~/Documents/日语语法</div>
   </header>
 
   <div class="summary">

@@ -66,7 +66,6 @@
   .entry .ac{font-size:16px;font-weight:700;color:var(--accent);}
   .entry .kna{font-size:15px;color:var(--ink-2);}
   .entry .pos{font-size:11.5px;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:3px;font-weight:600;align-self:center;}
-  .entry .date{margin-left:auto;font-size:11.5px;color:var(--ink-3);font-family:"SF Mono",Menlo,monospace;}
 
   .pitch{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:8px 0 0;}
   .mo{display:inline-flex;flex-direction:column;align-items:center;min-width:24px;padding:1px 3px 2px;border-radius:3px;}
@@ -99,7 +98,6 @@
     header.title .sub{font-size:12px;word-break:break-word;}
     .entry{padding:12px 13px 11px;}
     .entry .w{font-size:20px;}
-    .entry .date{margin-left:0;}
     .mo{min-width:21px;padding:1px 2px 2px;}
     .ptype{width:100%;margin-left:0;padding:2px 0 0;}
   }
@@ -121,32 +119,21 @@
 <div class="wrap">
 <header class="title">
   <h1>单词本</h1>
-  <div class="sub">给词 / 讲句子 → 记一条：读音 ＋ 音调数字 ＋ 例句 ｜ 共 1 词</div>
+  <div class="sub">给词 / 讲句子 → 记一条：读音 ＋ 音调数字 ＋ 例句 ｜ 共 0 词</div>
 </header>
 
 <div class="tools">
   <input id="q" type="search" placeholder="搜 汉字 / 假名 / 中文意思 / 例句…" autocomplete="off">
   <div class="hint">音调颜色：<b style="color:var(--accent)">高</b> 与 <b style="color:var(--ink-2)">低</b> 按拍标出；数字＝音调核（⓪ 平板，① 頭高，…）</div>
-  <div class="chips"><a href="#g-か">か</a></div>
+  <div class="chips"></div>
 </div>
 
-<div class="group" id="g-か">
-<h2><span class="num">か</span>1 词</h2>
-<article class="entry" data-k="学校 がっこう 学校 毎朝、歩いて学校へ行きます。">
-  <div class="head">
-    <span class="w">学校</span><span class="ac">⓪</span><span class="kna">がっこう</span><span class="pos">名</span><span class="date"></span>
-  </div>
-  <div class="pitch"><span class="mo lo"><span class="m">が</span><span class="t">低</span></span><span class="mo hi"><span class="m">っ</span><span class="t">高</span></span><span class="mo hi"><span class="m">こ</span><span class="t">高</span></span><span class="mo hi"><span class="m">う</span><span class="t">高</span></span><span class="ptype">⓪ 平板（后续助词也不降）</span></div>
-  <div class="mean">学校</div>
-  <div class="ex"><div class="jp">毎朝、歩いて学校へ行きます。</div><div class="kna">まいあさ、あるいてがっこうへいきます。</div><div class="zh">每天早上走路去学校。</div></div>
-  <div class="note">音调 0＝平板：后面接助词也不降</div>
-</article>
-</div>
+<div class="empty">还没有词。<br>把单词或句子发我，我记进来。</div>
 
 <footer>
   加词：把单词或句子发我 → 在 <code>单词本.tsv</code> 追加一行 → 跑 <code>python3 生成单词本.py</code>（<code>发布.sh</code> 会自动跑）。<br>
   音调数字：0＝平板（后续助词也高）；1＝頭高（第一拍高后降）；拍数＝尾高（最后一拍高，后续助词降）；其余＝中高（第 N 拍后降）。<br>
-  生成于 2026-12-20 13:12
+  生成于 2026-12-20 13:15
 </footer>
 </div>
 
@@ -155,8 +142,12 @@
   var q=document.getElementById('q');
   var entries=[].slice.call(document.querySelectorAll('.entry'));
   var groups=[].slice.call(document.querySelectorAll('.group'));
+  function norm(s){
+    return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).toLowerCase();
+  }
+  entries.forEach(function(e){e.setAttribute('data-k',norm(e.getAttribute('data-k')));});
   function run(){
-    var k=q.value.trim().toLowerCase();
+    var k=norm(q.value.trim());
     var shown=0;
     entries.forEach(function(e){
       var hit=!k||e.getAttribute('data-k').indexOf(k)>=0;
@@ -166,7 +157,6 @@
     groups.forEach(function(g){
       g.classList.toggle('none',!g.querySelector('.entry:not(.none)'));
     });
-    document.body.classList.toggle('searching',!!k);
   }
   q.addEventListener('input',run);
 })();
