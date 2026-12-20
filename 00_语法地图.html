@@ -80,6 +80,15 @@
   .pair .jp{font-weight:600;}
   .pair .note{color:var(--ink-3);font-size:13px;margin-top:3px;}
 
+  /* 自测折叠 */
+  details{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:11px 15px;margin-bottom:8px;}
+  details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::before{content:"▸ ";color:var(--accent);}
+  details[open] summary::before{content:"▾ ";}
+  details .ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-2);}
+  details .ans b{color:var(--accent);}
+
   /* 释义表：忘了意思时查这里 */
   .gloss td:first-child{width:20%;font-weight:700;font-size:15px;color:var(--accent);}
   .gloss td .sub2{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.55;}
@@ -100,6 +109,11 @@
   .entry td{border-left:none;border-right:none;}
   .entry tr:nth-child(even) td{background:#faf8f4;}
   .entry .do{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:600;color:var(--accent);}
+  .entry .fam{text-align:center;white-space:nowrap;}
+  .entry .fam a{color:var(--accent);text-decoration:none;font-weight:700;font-size:13px;border-bottom:1px dotted var(--accent);}
+  .entry .fam a:hover{border-bottom-style:solid;}
+  .entry .star{color:var(--gold);font-size:11px;margin-right:3px;vertical-align:1px;}
+  .entry .todo{color:var(--ink-3);font-size:11px;}
 
   footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;}
 
@@ -129,7 +143,12 @@
     <a href="#f1">① 原因与条件</a>
     <a href="#f2">② 句尾语气</a>
     <a href="#f3">③ 助词多义</a>
+    <a href="#f4">④ 形式名词</a>
+    <a href="#f5">⑤ 授受</a>
+    <a href="#f6">⑥ て形副动词</a>
+    <a href="#f7">⑦ 使役・被动</a>
     <a href="#wrong">错题台账</a>
+    <a href="#quiz">闭卷自测</a>
     <a href="#how">怎么用</a>
   </div>
 </nav>
@@ -138,7 +157,7 @@
 
 <header class="title">
   <h1>语法地图</h1>
-  <div class="sub">判断入口卡 ＋ 语法族对照 ｜ 2026-11-30 建，含 3 族样板（余下 7 族待补）</div>
+  <div class="sub">判断入口卡 ＋ 语法族对照 ｜ 含 7 族（原因条件／句尾语气／助词多义／形式名词／授受／て形副动词／使役被动）｜ 余 3 族待补</div>
 </header>
 
 <!-- ============ 入口卡 ============ -->
@@ -148,24 +167,30 @@
 
   <div class="entry">
     <table>
-      <tr><th style="width:24%">遇到</th><th style="width:30%">先做什么</th><th>结论</th></tr>
-      <tr><td class="jp">そうだ</td><td>看 <span class="jp">そう</span> 前面的<b>尾巴在不在</b></td><td>在（る／い／だ）＝<b>听说</b>；没了＝<b>看起来</b></td></tr>
-      <tr><td class="jp">从句里的 の</td><td><b>换成 が 读一遍</b></td><td>通＝可用；不通＝这里不是主语，改用相应助词（如 に）</td></tr>
-      <tr><td class="jp">たら</td><td>看前面是不是 <b>た形</b></td><td class="do">名词／な形→だったら｜い形→かったら｜动词→たら</td></tr>
-      <tr><td class="jp">ば</td><td>看前面是不是 <b>え段／れ／けれ</b></td><td class="do">書け＋ば（五段）｜食べれ＋ば（一段）｜高けれ＋ば（い形）</td></tr>
-      <tr><td class="jp">に vs を</td><td>看<b>谓语是动词还是形容词</b></td><td>动词→を｜形容词→に</td></tr>
-      <tr><td class="jp">も（<b>疑问词</b>＋も 时）</td><td>看<b>句尾肯定还是否定</b></td><td>肯定＝都｜否定＝都不（普通名词＋も 就是“也”，与句尾无关）</td></tr>
-      <tr><td class="jp">なかなか・いつか 等副词</td><td>先看<b>句尾</b>再选词</td><td class="do">たい→いつか｜でしょう→たぶん｜た→やっと</td></tr>
-      <tr><td class="jp">くれる・もらう</td><td>看<b>谁受益</b></td><td>我受益→くれる／もらう｜我施予→あげる</td></tr>
-      <tr><td class="jp">でしょう vs んです</td><td>看<b>在回答哪个问题</b></td><td>会怎样→推测（でしょう）｜为什么→んです</td></tr>
-      <tr><td class="jp">ところだ</td><td>看<b>前面是哪种形</b></td><td class="do">辞書→正要｜ている→正在｜た→刚刚</td></tr>
-      <tr><td class="jp">ておく vs てある</td><td>看是<b>动作还是状态</b></td><td>动作（を）→ておく｜状态（が）→てある</td></tr>
-      <tr><td class="jp">すぎる</td><td>找<b>词干</b></td><td>い形去 い｜な形本身｜动词ます形去ます</td></tr>
+      <tr><th style="width:22%">遇到</th><th style="width:27%">先做什么</th><th>结论</th><th style="width:7%">族</th></tr>
+      <tr><td class="jp">そうだ</td><td>看 <span class="jp">そう</span> 前面的<b>尾巴在不在</b></td><td>在（る／い／だ）＝<b>听说</b>；没了＝<b>看起来</b></td><td class="fam"><a href="#f2">②</a></td></tr>
+      <tr><td class="jp"><span class="star">★</span>从句里的 の</td><td><b>换成 が 读一遍</b></td><td>通＝可用；不通＝这里不是主语，改用相应助词（如 に）</td><td class="fam"><a href="#f3">③</a></td></tr>
+      <tr><td class="jp">たら</td><td>看前面是不是 <b>た形</b></td><td class="do">名词／な形→だったら｜い形→かったら｜动词→たら</td><td class="fam"><a href="#f1">①</a></td></tr>
+      <tr><td class="jp">ば</td><td>看前面是不是 <b>え段／れ／けれ</b></td><td class="do">書け＋ば（五段）｜食べれ＋ば（一段）｜高けれ＋ば（い形）</td><td class="fam"><a href="#f1">①</a></td></tr>
+      <tr><td class="jp"><span class="star">★</span>に vs を</td><td>看<b>谓语是动词还是形容词</b></td><td>动词→を｜形容词→に</td><td class="fam"><a href="#f3">③</a></td></tr>
+      <tr><td class="jp">も（<b>疑问词</b>＋も 时）</td><td>看<b>句尾肯定还是否定</b></td><td>肯定＝都｜否定＝都不（普通名词＋も 就是“也”，与句尾无关）</td><td class="fam"><a href="#f3">③</a></td></tr>
+      <tr><td class="jp"><span class="star">★</span>なかなか・いつか 等副词</td><td>先看<b>句尾</b>再选词</td><td class="do">たい→いつか｜でしょう→たぶん｜た→やっと</td><td class="fam"><a href="#f2">②</a></td></tr>
+      <tr><td class="jp">くれる・もらう</td><td>看<b>谁受益</b></td><td>我受益→くれる／もらう｜我施予→あげる</td><td class="fam"><a href="#f5">⑤</a></td></tr>
+      <tr><td class="jp"><span class="star">★</span>でしょう vs んです</td><td>看<b>在回答哪个问题</b></td><td>会怎样→推测（でしょう）｜为什么→んです</td><td class="fam"><a href="#f2">②</a></td></tr>
+      <tr><td class="jp">ところだ</td><td>看<b>前面是哪种形</b></td><td class="do">辞書→正要｜ている→正在｜た→刚刚</td><td class="fam"><a href="#f4">④</a></td></tr>
+      <tr><td class="jp">ておく vs てある</td><td>看是<b>动作还是状态</b></td><td>动作（を）→ておく｜状态（が）→てある</td><td class="fam"><a href="#f6">⑥</a></td></tr>
+      <tr><td class="jp">すぎる</td><td>找<b>词干</b></td><td>い形去 い｜な形本身｜动词ます形去ます</td><td class="fam"><span class="todo">待建族</span></td></tr>
+      <tr><td class="jp">ようだ・らしい・でしょう</td><td>先问<b>“我怎么知道的”</b></td><td>观察→ようだ｜听说＋迹象→らしい｜别人说→そうだ｜自己猜→でしょう</td><td class="fam"><a href="#f2">②</a></td></tr>
+      <tr><td class="jp">疑问词＋か</td><td>看它<b>黏在哪儿</b></td><td>だれ<b>か</b>＝某（黏着，不能挪）｜句末的 か 才是疑问</td><td class="fam"><a href="#f3">③</a></td></tr>
+      <tr><td class="jp">名词＋でも</td><td>看<b>位置</b></td><td>名词后＝举例提议（お茶でも）｜句首＝但是</td><td class="fam"><a href="#f3">③</a></td></tr>
+      <tr><td class="jp">たまま</td><td>看前面<b>是不是た形</b></td><td>た形＋まま（保持状态）；✗ 辞書形／て形</td><td class="fam"><a href="#f6">⑥</a></td></tr>
+      <tr><td class="jp">てもらえる・いただけませんか</td><td>数<b>礼貌层数</b></td><td>もらう→いただく→可能形→否定疑问</td><td class="fam"><a href="#f5">⑤</a></td></tr>
     </table>
   </div>
 
   <div class="key">
-    <b>这张卡的使用方式：</b>不是背下来，是每天扫一遍。做到第 20 次时，看到 <span class="jp">そう</span> 会自动去找尾巴。
+    <b>这张卡的使用方式：</b>不是背下来，是每天扫一遍。做到第 20 次时，看到 <span class="jp">そう</span> 会自动去找尾巴。<br>
+    <b>★</b>＝台账里累计 ≥2 次的那几行（优先看）　｜　最右的<b>圈号</b>点进去是对应的族手册（①-⑦）
   </div>
 </section>
 
@@ -271,13 +296,26 @@
     <span class="yes">✓</span> <span class="jp">家に着く<b>と</b>、すぐ宿題をやった</span>（同一主体的连续动作）
   </div>
 
+  <h3><span class="k">补讲</span>て形连接：先后、并列，还是原因</h3>
+  <p class="muted">て形本身不指定关系，只看<b>后件</b>。</p>
+  <table>
+    <tr><th style="width:14%">关系</th><th style="width:38%">判断</th><th>例</th></tr>
+    <tr><td><b>先后</b></td><td>同一主体的两个动作，能换成「～てから」</td><td class="jp">起き<b>て</b>、顔を洗った</td></tr>
+    <tr><td><b>并列</b></td><td>前后同类（性质・状态）</td><td class="jp">広く<b>て</b>明るい部屋</td></tr>
+    <tr><td><b>原因</b></td><td>后件是前件带来的<b>结果或反应</b></td><td class="jp">風邪を引い<b>て</b>、休んだ</td></tr>
+  </table>
+  <div class="key">
+    <b>一步判断：</b>后件是不是前件造成的结果？不是→先后；是→原因。<br>
+    <b>硬规则：</b>て形表原因时，后件不能是命令・请求・意志（✗ 寒くて、閉めてください → ✓ 寒いから）。
+  </div>
+
   <h3><span class="k">误判记录</span>你在这族摔过的</h3>
   <table>
     <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
     <tr><td>11-25</td><td class="jp">4時まで<b>たら</b></td><td>名词性 + た形规则：应 <span class="jp">だったら</span></td></tr>
     <tr><td>11-24</td><td>把“下课之后”读成“因为下课”</td><td>先判时间还是因果 → あとで</td></tr>
     <tr><td>11-23</td><td>努力＋结果相反，差点用 ので</td><td>期待落空 → のに</td></tr>
-    <tr><td>11-26</td><td class="jp">のぼりたかった<b>から</b>、できて</td><td>“想”不是“能”的原因 → て形接情感</td></tr>
+    <tr><td>11-26</td><td class="jp">のぼりたかった・から・できて・うれしかった 的排序</td><td><span class="jp">から</span> 必须贴完整小句（跟在 のぼりたかった 后）；贴到 <span class="jp">できて</span> 后就成了 <span class="jp">てから</span>（自从…之后）</td></tr>
   </table>
 </section>
 
@@ -301,24 +339,19 @@
   </table>
 
   <h3><span class="k">判据</span>先问“我怎么知道的”</h3>
-  <div class="key">
-    <b>我看出来的？别人说的？还是推出来的？</b><br>
-    看出来→ようだ／みたいだ｜别人说→そうだ・らしい｜推出来→でしょう・かもしれない・はずだ｜<b>说明</b>→んです
-  </div>
-
-  <h3><span class="k">按信息来源排</span>两条轴：谁说的 × 多确定</h3>
   <table>
-    <tr><th style="width:22%">形式</th><th style="width:34%">信息来源</th><th>把握</th></tr>
-    <tr><td class="jp"><b>でしょう</b></td><td>自己推断</td><td>七八成</td></tr>
-    <tr><td class="jp"><b>かもしれない</b></td><td>自己推断</td><td>五成以下</td></tr>
-    <tr><td class="jp"><b>はずだ</b></td><td>自己推断（有依据、按理说）</td><td>高</td></tr>
-    <tr><td class="jp"><b>そうだ</b></td><td>别人说的（纯转述）</td><td>—</td></tr>
-    <tr><td class="jp"><b>らしい</b></td><td>听来的＋客观迹象</td><td>中</td></tr>
-    <tr><td class="jp"><b>ようだ</b></td><td>自己观察（书面）</td><td>中</td></tr>
-    <tr><td class="jp"><b>みたいだ</b></td><td>自己观察（口语）</td><td>中</td></tr>
-    <tr><td class="jp"><b>んです</b></td><td><b>说明</b>情况，不推测</td><td>—</td></tr>
+    <tr><th style="width:22%">来源</th><th style="width:42%">成员</th><th>把握</th></tr>
+    <tr><td><b>自己观察</b></td><td class="jp">ようだ ／ みたいだ（口语）</td><td>中</td></tr>
+    <tr><td><b>别人说的</b></td><td class="jp">そうだ（纯转述）／ らしい（＋迹象）</td><td>—</td></tr>
+    <tr><td><b>自己推断</b></td><td class="jp">でしょう ／ かもしれない ／ はずだ</td><td>七八成／五成以下／高</td></tr>
+    <tr><td><b>说明</b>（不是推测）</td><td class="jp">んです</td><td>—</td></tr>
   </table>
-  <p class="muted">例文在上面的释义表里，这里只看两条轴：<b>信息来源</b>决定用哪一族，<b>把握</b>决定强的还是弱的。</p>
+
+  <div class="pit">
+    <b>接续只有四处不同，别记混：</b><br>
+    <span class="jp">ようだ</span> → な ＋ ようだ　｜　<span class="jp">らしい</span> → 直接接　｜　
+    <span class="jp">そうだ</span> → だ ＋ そうだ　｜　<span class="jp">でしょう</span> → 不加 だ
+  </div>
 
   <div class="pit">
     <b>そうだ 的两副面孔，只差一个尾巴：</b><br>
@@ -330,13 +363,13 @@
     <span class="no">✗</span> <span class="jp">きっと来る<b>んです</b></span>（んです 是说明，不是猜）
   </div>
 
-  <h3><span class="k">最小对立句</span></h3>
-  <div class="pair"><span class="jp">雨が降る<b>でしょう</b></span><span class="note">我推断（看不出实据）</span></div>
-  <div class="pair"><span class="jp">雨が降る<b>らしい</b></span><span class="note">听说，而且外面确实阴了</span></div>
-  <div class="pair"><span class="jp">雨が降った<b>ようだ</b></span><span class="note">我自己看到地面湿了</span></div>
+  <h3><span class="k">最小对立句</span>同一件事，四种说法</h3>
+  <div class="pair"><span class="jp">空が暗い。明日は雨の<b>ようだ</b>。</span><span class="note">我看天判断的（观察）</span></div>
+  <div class="pair"><span class="jp">天気予報によると、明日は雨<b>らしい</b>。</span><span class="note">有消息来源＋外面确实阴</span></div>
+  <div class="pair"><span class="jp">友だちが言っていた。明日は雨だ<b>そうだ</b>。</span><span class="note">朋友说的，我没判断</span></div>
+  <div class="pair"><span class="jp">たぶん明日は雨<b>でしょう</b>。</span><span class="note">我自己猜的</span></div>
   <div class="pair"><span class="jp">明日は試験<b>なんです</b></span><span class="note">我向你说明情况（不是猜）</span></div>
   <div class="pair"><span class="jp">彼は来る<b>はずだ</b></span><span class="note">按计划、按理该来</span></div>
-  <div class="pair"><span class="jp">彼は来る<b>そうだ</b></span><span class="note">听别人说他要来</span></div>
 
   <h3><span class="k">误判记录</span></h3>
   <table>
@@ -429,6 +462,27 @@
   <div class="pair"><span class="jp">空<b>を</b>飛ぶ</span><span class="note">经过的场所</span></div>
   <div class="pair"><span class="jp">空<b>が</b>青い</span><span class="note">主语</span></div>
 
+  <h3><span class="k">义项 ⑥</span>か：疑问词 ＋ か ＝ 某</h3>
+  <table>
+    <tr><th style="width:22%">形式</th><th style="width:20%">意思</th><th>例</th></tr>
+    <tr><td class="jp">だれ<b>か</b></td><td>某人</td><td class="jp">駅で だれ<b>か</b> に聞きましょう</td></tr>
+    <tr><td class="jp">どこ<b>か</b></td><td>某处</td><td class="jp">どこ<b>か</b> で休みましょう</td></tr>
+    <tr><td class="jp">何<b>か</b></td><td>某物、某事</td><td class="jp">何<b>か</b> 手伝うよ</td></tr>
+  </table>
+  <div class="pit">
+    <b>か 是黏着成分：</b>必须紧跟疑问词，不能单独挪走。<br>
+    句末的 か 才是疑问（駅で だれに 聞きましょう<b>か</b>）——位置不同，作用不同。
+  </div>
+
+  <h3><span class="k">义项 ⑦</span>名词 ＋ でも ＝ 举例（委婉提议）</h3>
+  <table>
+    <tr><th style="width:38%">说法</th><th>语感</th></tr>
+    <tr><td class="jp">お茶<b>でも</b> 飲みませんか</td><td>喝点茶什么的吧（不是非茶不可）</td></tr>
+    <tr><td class="jp">コーヒー<b>でも</b> どうですか</td><td>来点咖啡之类的怎么样</td></tr>
+    <tr><td class="jp">映画<b>でも</b> 見ようか</td><td>看个电影什么的吧</td></tr>
+  </table>
+  <p class="muted">句首的 でも＝但是；名词后的 でも＝“……之类的”。<b>看在哪儿。</b></p>
+
   <h3><span class="k">误判记录</span></h3>
   <table>
     <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
@@ -438,9 +492,207 @@
   </table>
 </section>
 
+<!-- ============ 族 4 ============ -->
+<section id="f4">
+  <h2><span class="num">④</span>形式名词族<span class="tag">11-22 / 11-30 / 12-06</span></h2>
+  <p class="lead">形式名词本身没实义，只负责把前面的内容“打成名词”。<b>同一个「こと」，前面接什么形，意思就变。</b><br>
+  顺序：成员释义 → 判据 → 对照表 → 对立句 → 误判。</p>
+
+  <h3><span class="k">成员释义</span>每个是什么、怎么接、举个最短的例</h3>
+  <table class="gloss">
+    <tr><th style="width:24%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">～たことがある</td><td><b>有过…的经历</b><span class="sub2">た形 ＋ ことがある</span><span class="ex jp">富士山に登っ<b>たことがある</b></span></td></tr>
+    <tr><td class="jp">～たことがない</td><td><b>没…过</b>（常配 一度も）<span class="sub2">た形 ＋ ことがない</span><span class="ex jp">一度<b>も</b>行っ<b>たことがない</b></span></td></tr>
+    <tr><td class="jp">～ることがある</td><td><b>有时会…</b>（频率，不是经历）<span class="sub2">辞書形 ＋ ことがある</span><span class="ex jp">朝はパンを食べ<b>ることがある</b></span></td></tr>
+    <tr><td class="jp">ことにする</td><td><b>自己决定</b><span class="sub2">辞書形 ＋ ことにする</span><span class="ex jp">日本に行く<b>ことにした</b></span></td></tr>
+    <tr><td class="jp">ことにしている</td><td><b>自我规定的习惯</b><span class="sub2">辞書形 ＋ ことにしている</span><span class="ex jp">毎朝走る<b>ことにしている</b></span></td></tr>
+    <tr><td class="jp">ことになる</td><td><b>结果定下来</b>（客观）<span class="sub2">辞書形 ＋ ことになる</span><span class="ex jp">大阪に転勤する<b>ことになった</b></span></td></tr>
+    <tr><td class="jp">ことになっている</td><td><b>规定、规矩</b><span class="sub2">辞書形 ＋ ことになっている</span><span class="ex jp">ここでは靴を脱ぐ<b>ことになっている</b></span></td></tr>
+    <tr><td class="jp">～たところだ</td><td><b>刚刚</b>…<span class="sub2">た形 ＋ ところだ</span><span class="ex jp">今、駅に着い<b>たところ</b>です</span></td></tr>
+    <tr><td class="jp">～ているところだ</td><td><b>正在</b>…<span class="sub2">ている ＋ ところだ</span><span class="ex jp">今、食べ<b>ているところ</b>です</span></td></tr>
+    <tr><td class="jp">～るところだ</td><td><b>正要</b>…<span class="sub2">辞書形 ＋ ところだ</span><span class="ex jp">今から出かけ<b>るところ</b>です</span></td></tr>
+    <tr><td class="jp">～かどうか</td><td><b>是否…</b>（把疑问包成名词）<span class="sub2">普通形 ＋ かどうか（名词・な形直接接）</span><span class="ex jp">早起きできる<b>かどうか</b>心配です</span></td></tr>
+    <tr><td class="jp">～の（名词化）</td><td><b>…这件事</b><span class="sub2">动词普通形 ＋ の</span><span class="ex jp">見る<b>の</b>もいやです</span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先看前面是什么形</h3>
+  <div class="key">
+    <b>た形 → 往回看</b>（经历过、刚做完）｜<b>辞書形 → 往前看</b>（决定要做、有时会）<br>
+    <b>する → 有人的意志</b>（我决定／我规定）｜<b>なる → 客观结果</b>（定下来了／有规定）
+  </div>
+
+  <h3><span class="k">两条轴</span>こと系四格：谁拍板 × 一次／持续</h3>
+  <table>
+    <tr><th style="width:16%"></th><th style="width:42%">一次决定</th><th>持续状态</th></tr>
+    <tr><td><b>自己</b></td><td class="jp">こと<b>にする</b>（我决定）</td><td class="jp">こと<b>にしている</b>（我习惯如此）</td></tr>
+    <tr><td><b>客观</b></td><td class="jp">こと<b>になる</b>（结果定下来）</td><td class="jp">こと<b>になっている</b>（有规定）</td></tr>
+  </table>
+
+  <h3><span class="k">最小对立句</span></h3>
+  <div class="pair"><span class="jp">納豆を食べ<b>たことがある</b></span><span class="note">吃过（经历，往回看）</span></div>
+  <div class="pair"><span class="jp">納豆を食べ<b>ることがある</b></span><span class="note">偶尔吃（频率，反复）</span></div>
+  <div class="pair"><span class="jp">納豆を食べる<b>ことにしている</b></span><span class="note">规定自己吃（习惯）</span></div>
+  <div class="pair"><span class="jp">日本に行く<b>ことにしました</b></span><span class="note">我决定去（自己拍板）</span></div>
+  <div class="pair"><span class="jp">日本に行く<b>ことになりました</b></span><span class="note">定下来要去了（客观结果）</span></div>
+  <div class="pair"><span class="jp">今、駅に着い<b>たところ</b>です</span><span class="note">刚到（刚完成）</span></div>
+  <div class="pair"><span class="jp">今から出かけ<b>るところ</b>です</span><span class="note">正要出门（还没开始）</span></div>
+
+  <h3><span class="k">误判记录</span></h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">当时的疑惑</th><th>该走的入口</th></tr>
+    <tr><td>11-30</td><td>把 <span class="jp">ことがある</span> 读成“有个什么事儿”</td><td>看前面：<b>た形＝经历</b>，辞書形＝有时</td></tr>
+    <tr><td>11-22</td><td class="jp">ひっこすことになりました</td><td>客观结果 → ことになる（不是 ことにする）</td></tr>
+  </table>
+</section>
+
+<!-- ============ 族 5 ============ -->
+<section id="f5">
+  <h2><span class="num">⑤</span>授受族<span class="tag">11-22 / 11-29 / 12-08</span></h2>
+  <p class="lead">授受三兄弟最容易混的是<b>主语是谁</b>。先定“谁受益”，再定“谁是主语”。</p>
+
+  <h3><span class="k">成员释义</span></h3>
+  <table class="gloss">
+    <tr><th style="width:26%">形式</th><th>意思 ／ 主语 ／ 例</th></tr>
+    <tr><td class="jp">～てあげる</td><td><b>我去帮别人</b><span class="sub2">主语＝施予方（我）</span><span class="ex jp">私が手伝ってあげる</span></td></tr>
+    <tr><td class="jp">～てくれる</td><td><b>别人来帮我</b><span class="sub2">主语＝施予方（别人）</span><span class="ex jp">田中さんが手伝ってくれる</span></td></tr>
+    <tr><td class="jp">～てもらう</td><td><b>我得到别人帮忙</b><span class="sub2">主语＝接受方（我）；施予者用 に</span><span class="ex jp">田中さんに手伝ってもらう</span></td></tr>
+    <tr><td class="jp">～てもらえる</td><td><b>能请你…吗</b>（可能形，委婉请求）<span class="sub2">もらう → もらえる</span><span class="ex jp">切ってもらえる？</span></td></tr>
+    <tr><td class="jp">～ていただく</td><td>てもらう 的<b>谦让语</b><span class="sub2">更客气</span><span class="ex jp">見ていただく</span></td></tr>
+    <tr><td class="jp">～ていただけませんか</td><td><b>能否请您…</b>（最礼貌请求）<span class="sub2">いただく ＋ 可能形 ＋ 否定疑问</span><span class="ex jp">ちょっと見ていただけませんか</span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先看谁受益</h3>
+  <div class="key">
+    <b>我受益</b> → くれる（主语＝给的人）／もらう（主语＝我）<br>
+    <b>我施予</b> → あげる（主语＝我）<br>
+    <b>同一件事两种说法：</b>彼が手伝ってくれる ＝ 私は彼に手伝ってもらう
+  </div>
+
+  <h3><span class="k">对照表 ①</span>三兄弟</h3>
+  <table>
+    <tr><th style="width:26%">形式</th><th style="width:16%">主语</th><th style="width:22%">意思</th><th>例</th></tr>
+    <tr><td class="jp">手伝って<b>あげる</b></td><td>我</td><td>我去帮别人</td><td class="jp">私が手伝ってあげる</td></tr>
+    <tr><td class="jp">手伝って<b>くれる</b></td><td>别人</td><td>别人来帮我</td><td class="jp">田中さんが手伝ってくれる</td></tr>
+    <tr><td class="jp">手伝って<b>もらう</b></td><td>我</td><td>我得到帮助</td><td class="jp">田中さんに手伝ってもらう</td></tr>
+  </table>
+
+  <h3><span class="k">对照表 ②</span>请求的礼貌阶梯</h3>
+  <table>
+    <tr><th style="width:40%">说法</th><th>礼貌度</th></tr>
+    <tr><td class="jp">見てくれる？</td><td>最低（家人、好友）</td></tr>
+    <tr><td class="jp">見てもらえる？</td><td>低（同事、熟人）</td></tr>
+    <tr><td class="jp">見てもらえますか</td><td>中（一般礼貌）</td></tr>
+    <tr><td class="jp">見ていただけますか</td><td>高（对上级、客户）</td></tr>
+    <tr><td class="jp">見ていただけませんか</td><td><b>最高</b>（更委婉）</td></tr>
+  </table>
+
+  <h3><span class="k">最小对立句</span></h3>
+  <div class="pair"><span class="jp">友だちが手伝って<b>くれる</b></span><span class="note">朋友帮我（主语是朋友）</span></div>
+  <div class="pair"><span class="jp">友だち<b>に</b>手伝って<b>もらう</b></span><span class="note">我请朋友帮忙（主语是我）</span></div>
+  <div class="pair"><span class="jp">手伝って<b>あげる</b></span><span class="note">我帮别人（方向反了）</span></div>
+  <div class="pair"><span class="jp">切って<b>もらえる</b>？</span><span class="note">能请你帮我切吗（接受方做主语的请求）</span></div>
+
+  <h3><span class="k">误判记录</span></h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
+    <tr><td>11-29</td><td class="jp">荷物を運ぶのも手伝ってもらう</td><td>もらう 的主语＝受益方（我），不是“你”</td></tr>
+    <tr><td>12-08</td><td class="jp">見ていただけませんか</td><td>もらう→いただく→可能形→否定疑问（四层礼貌）</td></tr>
+  </table>
+</section>
+
+<!-- ============ 族 6 ============ -->
+<section id="f6">
+  <h2><span class="num">⑥</span>て形副动词族<span class="tag">11-22 / 11-30 / 12-13</span></h2>
+  <p class="lead">て形后面接的补助动词，决定“这件事怎么发生”。</p>
+
+  <h3><span class="k">成员释义</span></h3>
+  <table class="gloss">
+    <tr><th style="width:24%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">～たまま</td><td><b>保持状态不变</b>就做下一件事<span class="sub2">た形 ＋ まま</span><span class="ex jp">入れたまま洗濯した</span></td></tr>
+    <tr><td class="jp">～ながら</td><td><b>一边…一边</b><span class="sub2">ます形去ます ＋ ながら</span><span class="ex jp">テレビを見ながら食べる</span></td></tr>
+    <tr><td class="jp">～ないで</td><td><b>不做…（地）</b>／代替<span class="sub2">ない形 ＋ で</span><span class="ex jp">砂糖を入れないで飲む</span></td></tr>
+    <tr><td class="jp">～てしまう</td><td><b>完了／遗憾</b><span class="sub2">て形 ＋ しまう</span><span class="ex jp">忘れてしまった</span></td></tr>
+    <tr><td class="jp">～ておく</td><td><b>预先做好</b><span class="sub2">て形 ＋ おく</span><span class="ex jp">調べておきます</span></td></tr>
+    <tr><td class="jp">～てある</td><td><b>（有意）做好的状态</b><span class="sub2">て形 ＋ ある；助词 を→が</span><span class="ex jp">地図が貼ってある</span></td></tr>
+    <tr><td class="jp">～てくる</td><td><b>做完回来／朝我来</b><span class="sub2">て形 ＋ くる</span><span class="ex jp">出してきました</span></td></tr>
+    <tr><td class="jp">～ていく</td><td><b>做完离开／离我去</b><span class="sub2">て形 ＋ いく</span><span class="ex jp">出していきました</span></td></tr>
+    <tr><td class="jp">～てみる</td><td><b>试着做</b><span class="sub2">て形 ＋ みる</span><span class="ex jp">食べてみる</span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先看て形后面接的是什么</h3>
+  <div class="key">
+    <b>まま</b>＝状态没变｜<b>ながら</b>＝两个动作同时｜<b>ないで</b>＝不做这个而做那个<br>
+    <b>てある</b>＝有意的结果状态（助词换成 が）｜<b>ておく</b>＝预先做
+  </div>
+
+  <h3><span class="k">对照表</span>まま / ながら / っぱなし</h3>
+  <table>
+    <tr><th style="width:20%">句型</th><th style="width:32%">意思</th><th>例</th></tr>
+    <tr><td class="jp">～たまま</td><td>状态保持不动</td><td class="jp">めがねをかけたまま顔を洗う</td></tr>
+    <tr><td class="jp">～ながら</td><td>同一主体同时做两件事</td><td class="jp">音楽を聞きながら勉強する</td></tr>
+    <tr><td class="jp">～っぱなし</td><td>该收拾没收拾（负面更强）</td><td class="jp">水を出しっぱなしにした</td></tr>
+  </table>
+
+  <h3><span class="k">最小对立句</span></h3>
+  <div class="pair"><span class="jp">窓を開け<b>たまま</b>寝てしまった</span><span class="note">开着窗就睡了（状态没改）</span></div>
+  <div class="pair"><span class="jp">砂糖を入れ<b>ないで</b>飲む</span><span class="note">不加糖地喝（方式）</span></div>
+  <div class="pair"><span class="jp">勉強し<b>ないで</b>寝た</span><span class="note">没学习就睡了（替代）</span></div>
+  <div class="pair"><span class="jp">食べ<b>てみる</b></span><span class="note">尝一尝（试着做）</span></div>
+
+  <h3><span class="k">误判记录</span></h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
+    <tr><td>11-30</td><td class="jp">レシートを入<b>れる</b>まま</td><td>まま 接た形 → <span class="jp">入れたまま</span></td></tr>
+    <tr><td>11-30</td><td class="jp">砂糖を入れないで 的 で</td><td>是 ない形＋で，不是助词 で</td></tr>
+  </table>
+</section>
+
+<!-- ============ 族 7 ============ -->
+<section id="f7">
+  <h2><span class="num">⑦</span>使役・被动族<span class="tag">12-07 / 12-13</span></h2>
+  <p class="lead">一句话里“谁对谁做了什么”，靠 を／に 和 させる／られる 定死。</p>
+
+  <h3><span class="k">成员释义</span></h3>
+  <table class="gloss">
+    <tr><th style="width:24%">形式</th><th>意思 ／ 接续 ／ 例</th></tr>
+    <tr><td class="jp">～させる</td><td><b>使役</b>：让人做／让人产生某种心情<span class="sub2">使役形</span><span class="ex jp">両親を安心させる</span></td></tr>
+    <tr><td class="jp">～られる</td><td><b>被动</b>：被做<span class="sub2">被动形</span><span class="ex jp">先生にほめられる</span></td></tr>
+    <tr><td class="jp">～と言われました</td><td><b>被说…</b>（被动＋引用）<span class="sub2">人に「…」と言われる</span><span class="ex jp">行けないと言われました</span></td></tr>
+  </table>
+
+  <h3><span class="k">判据</span>先看助词，再看主语</h3>
+  <table>
+    <tr><th style="width:34%">说法</th><th style="width:14%">主语</th><th>意思</th></tr>
+    <tr><td class="jp">両親<b>が</b>安心する</td><td>父母</td><td>父母放心</td></tr>
+    <tr><td class="jp">両親<b>を</b>安心<b>させる</b></td><td>我</td><td>我让父母放心</td></tr>
+    <tr><td class="jp">先生<b>に</b>ほめ<b>られる</b></td><td>我</td><td>我被老师表扬</td></tr>
+  </table>
+
+  <h3><span class="k">对照表</span>使役形的变化</h3>
+  <table>
+    <tr><th style="width:20%">类型</th><th style="width:30%">规则</th><th>例</th></tr>
+    <tr><td>五段</td><td>あ段 ＋ せる</td><td class="jp">行く → 行かせる</td></tr>
+    <tr><td>一段</td><td>る → させる</td><td class="jp">食べる → 食べさせる</td></tr>
+    <tr><td>サ変</td><td>する → させる</td><td class="jp">安心する → 安心させる</td></tr>
+    <tr><td>カ変</td><td>来る → 来させる</td><td class="jp">来る → 来させる</td></tr>
+  </table>
+
+  <h3><span class="k">最小对立句</span></h3>
+  <div class="pair"><span class="jp">両親が安心した</span><span class="note">我陈述父母放心了</span></div>
+  <div class="pair"><span class="jp">両親を安心させた</span><span class="note">我让父母放心了（强调我的作用）</span></div>
+  <div class="pair"><span class="jp">両親に安心してもらった</span><span class="note">父母安心了（我这边受益）</span></div>
+
+  <h3><span class="k">误判记录</span></h3>
+  <table>
+    <tr><th style="width:14%">日期</th><th style="width:38%">错在哪</th><th>该走的入口</th></tr>
+    <tr><td>12-07</td><td class="jp">両親が安心させることができました</td><td>整句主语是 わたし → 宾语用 を → 安心させる</td></tr>
+    <tr><td>12-13</td><td class="jp">行けないと言われました</td><td>被动＋引用；引用里的主语是对方</td></tr>
+  </table>
+</section>
+
 <!-- ============ 台账 ============ -->
 <section id="wrong">
-  <h2><span class="num">④</span>错题台账<span class="tag">按错因，不按日期</span></h2>
+  <h2><span class="num">⑧</span>错题台账<span class="tag">按错因，不按日期</span></h2>
   <p class="lead">不重写讲解，只加行。看哪一列在涨，就知道该补哪族。</p>
 
   <table>
@@ -450,6 +702,7 @@
     <tr><td><b>③ 助词没回本义</b></td><td>3</td><td>11-26 <span class="jp">料理の使う</span>；11-24 <span class="jp">買い物を便利</span>；11-23 <span class="jp">牛乳が作られます</span></td></tr>
     <tr><td><b>④ 主语／受益者判错</b></td><td>1</td><td>11-29 <span class="jp">てもらう</span></td></tr>
     <tr><td><b>⑤ 时态没对齐</b></td><td>1</td><td>11-26 <span class="jp">よろこんだようです</span></td></tr>
+    <tr><td><b>⑥ 话题承接没判</b></td><td>1</td><td>12-06 <span class="jp">バス停が</span> → 应为 <span class="jp">なら</span>（承接对方话题）</td></tr>
   </table>
 
   <p class="muted">以上只补了能确认的旧账；本表从 11-30 起按次累加，每错一次加一行。</p>
@@ -459,9 +712,28 @@
   </div>
 </section>
 
+<!-- ============ 自测 ============ -->
+<section id="quiz">
+  <h2><span class="num">⑨</span>闭卷自测<span class="tag">12 题 · 每周一次</span></h2>
+  <p class="lead">只看题干，先在心里填；想不起来再点开。答案里标了<b>该回哪一族</b>——错了就去那一族的释义表。</p>
+
+  <details><summary>1. 4時まで＿＿＿、いつでも だいじょうぶです。</summary><div class="ans"><b>だったら</b>　①条件：名词性＋た形规则。</div></details>
+  <details><summary>2. 安けれ＿＿＿ 買います。</summary><div class="ans"><b>ば</b>　①条件：仮定形（え段／れ／けれ）＋ば。</div></details>
+  <details><summary>3. 野菜を料理＿＿＿ 使う。</summary><div class="ans"><b>に</b>　③用途：料理に使う（を＝被用的东西）。</div></details>
+  <details><summary>4. 雨が降る＿＿＿ 聞いた。</summary><div class="ans"><b>と</b>　①引用：と 后接 聞く。</div></details>
+  <details><summary>5. 納豆を食べ＿＿＿ ことがある。</summary><div class="ans"><b>た</b>　④经历：た形＋ことがある（辞書形＝有时）。</div></details>
+  <details><summary>6. 今から出かけ＿＿＿ ところです。</summary><div class="ans"><b>る</b>　④正要：辞書形＋ところだ。</div></details>
+  <details><summary>7. 砂糖を入れ＿＿＿ で飲む。</summary><div class="ans"><b>ない</b>　⑥ないで＝不做…地（方式）。</div></details>
+  <details><summary>8. 窓を開け＿＿＿ まま寝てしまった。</summary><div class="ans"><b>た</b>　⑥たまま＝保持状态不变。</div></details>
+  <details><summary>9. 両親を安心＿＿＿ ことができました。</summary><div class="ans"><b>させる</b>　⑦使役：両親を安心させる（主语是 わたし）。</div></details>
+  <details><summary>10. 早起きできる＿＿＿ 心配です。</summary><div class="ans"><b>かどうか</b>　④是否：普通形＋かどうか。</div></details>
+  <details><summary>11. ちょっと見て＿＿＿＿ ませんか。（最礼貌的请求）</summary><div class="ans"><b>いただけ</b>　⑤授受：もらう→いただく→可能形→否定疑问。</div></details>
+  <details><summary>12. 明日は雨＿＿＿＿。（听说）</summary><div class="ans"><b>だそうだ</b>　②句尾：そうだ（伝聞）接名词要留 だ。</div></details>
+</section>
+
 <!-- ============ 怎么用 ============ -->
 <section id="how">
-  <h2><span class="num">⑤</span>怎么用<span class="tag">节奏</span></h2>
+  <h2><span class="num">⑩</span>怎么用<span class="tag">节奏</span></h2>
 
   <table>
     <tr><th style="width:22%">频率</th><th style="width:40%">读什么</th><th>用时</th></tr>
@@ -472,12 +744,13 @@
   </table>
 
   <div class="key">
-    <b>入口卡是唯一需要每天见的东西。</b>族手册按需查，日文件基本不回看——它们是给这里供料的。
+    <b>入口卡是唯一需要每天见的东西。</b>族手册按需查，日文件基本不回看——它们是给这里供料的。<br>
+    <b>每周做完一族后，去第 ⑨ 节闭卷自测 12 题</b>——做不出的那一题，答案里标着该回哪一族。
   </div>
 
-  <h3>还没做的 7 族</h3>
-  <p class="muted">授受 ／ て形副动词 ／ 形式名词 ／ 修饰与语序 ／ 变化与程度 ／ 推量副词 ／ 时间与范围</p>
-  <p class="muted">这 3 族看完觉得方向对，就按同一套模板补：<b>成员释义 → 判据 → 对照表 → 最小对立句 → 误判记录</b>。</p>
+  <h3>还没做的 3 族</h3>
+  <p class="muted">修饰与语序 ／ 变化与程度 ／ 时间与范围</p>
+  <p class="muted">这 7 族已经按同一套模板做完，剩下 3 族照此补：<b>成员释义 → 判据 → 对照表 → 最小对立句 → 误判记录</b>。</p>
 
   <div class="key">
     <b>两种查法：</b><br>

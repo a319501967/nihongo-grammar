@@ -20,10 +20,11 @@ else
   # 提交信息按"这次到底改了什么"来写，而不是一律按当天日期
   CHANGED="$(git diff --cached --name-only)"
   DATED="$(printf '%s\n' "$CHANGED" | grep -E '^20[0-9]{2}-[0-9]{2}-[0-9]{2}\.html$' | sort | tail -1)"
-  if [ -n "$DATED" ]; then
-    MSG="更新 ${DATED%.html} 语法复习"
-  elif printf '%s\n' "$CHANGED" | grep -q '^00_'; then
-    MSG="更新 语法地图"
+  PARTS=""
+  [ -n "$DATED" ] && PARTS="${DATED%.html}"
+  printf '%s\n' "$CHANGED" | grep -q '^00_' && PARTS="${PARTS:+$PARTS + }语法地图"
+  if [ -n "$PARTS" ]; then
+    MSG="更新 ${PARTS}"
   else
     MSG="维护：$(printf '%s\n' "$CHANGED" | head -3 | tr '\n' ' ')"
   fi
