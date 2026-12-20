@@ -2,7 +2,7 @@
 # 一条命令：重建索引 → 提交 → 推送
 # 用法：bash ~/Documents/日语语法/发布.sh
 #
-# 依赖：本机 Clash Verge（7897）开着会更稳；没开则自动退化为直连。
+# 网络：按 Clash 本地端口 → 环境代理 → 直连 依次试，哪个通用哪个。
 set -uo pipefail
 cd "$(dirname "$0")"
 
@@ -39,29 +39,30 @@ if [ -f "$TOKEN_FILE" ] && [ -x "$ASKPASS" ]; then
   export GIT_TERMINAL_PROMPT=0
 fi
 
-# ---------- 4. 选一个能用的通道 ----------
-PROXY=""
+# ---------- 4. 候选通道：Clash → 环境代理 → 直连 ----------
+CH=()
 for p in 7897 7890 1087; do
   if nc -z -G 1 127.0.0.1 "$p" 2>/dev/null; then
-    PROXY="http://127.0.0.1:$p"
+    CH+=("http://127.0.0.1:$p")
     break
   fi
 done
-GITNET=(-c http.version=HTTP/1.1)
-[ -n "$PROXY" ] && GITNET+=(-c "http.proxy=$PROXY")
+[ -n "${HTTPS_PROXY:-}" ] && CH+=("$HTTPS_PROXY")
+CH+=("")
 
-# ---------- 5. 推送，失败重试一次 ----------
-for try in 1 2; do
-  if git "${GITNET[@]}" push -q origin HEAD 2>/tmp/发布_error.log; then
-    echo "· 已推送 $(git rev-parse --short HEAD)${PROXY:+  经 $PROXY}"
+# ---------- 5. 逐个通道试着推，哪个通用哪个 ----------
+for url in "${CH[@]}"; do
+  NET=(-c http.version=HTTP/1.1 -c http.lowSpeedLimit=100 -c http.lowSpeedTime=30)
+  if [ -n "$url" ]; then NET+=(-c "http.proxy=$url"); else NET+=(-c http.proxy=); fi
+  if git "${NET[@]}" push -q origin HEAD 2>/tmp/发布_error.log; then
+    echo "· 已推送 $(git rev-parse --short HEAD)（通道：${url:-直连}）"
     echo "· 线上地址 https://a319501967.github.io/nihongo-grammar/"
     exit 0
   fi
-  echo "· 第 $try 次推送失败：$(tail -1 /tmp/发布_error.log)"
-  [ "$try" = 1 ] && sleep 2
+  echo "· 通道 ${url:-直连} 不通：$(tail -1 /tmp/发布_error.log)"
 done
 
-echo "✗ 推送失败。检查：Clash Verge 是否开启、网络是否正常。"
+echo "✗ 所有通道都失败。开一下 Clash Verge，或等网络恢复后重试。"
 echo "  日志：/tmp/发布_error.log"
 echo "  手动重试：cd ~/Documents/日语语法 && bash 发布.sh"
 exit 1
