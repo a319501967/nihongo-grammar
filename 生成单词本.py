@@ -74,15 +74,19 @@ def row_of(kana: str) -> str:
 
 
 def to_mora(kana: str):
-    """把假名切成拍：拗音小字并到前一拍，っ・ん・ー 各占一拍"""
+    """把假名切成拍：拗音小字并到前一拍，っ・ん・ー 各占一拍。
+    返回 [(该拍的字符列表, 前面是否留缝)]；读音里的空格只影响显示（留一道缝），不算拍。"""
     morae = []
+    gap = False
     for ch in kana:
-        if ch in SMALL and morae:
-            morae[-1] += ch
-        elif ch in " 　":
+        if ch in " 　":
+            gap = True
             continue
+        if ch in SMALL and morae:
+            morae[-1][0].append(ch)
         else:
-            morae.append(ch)
+            morae.append([[ch], gap])
+            gap = False
     return morae
 
 
@@ -161,11 +165,15 @@ def render_entry(r):
 
     pitch_html = ""
     if hi:
-        cells = "".join(
-            f'<span class="mo {"hi" if h else "lo"}"><span class="m">{esc(m)}</span>'
-            f'<span class="t">{"高" if h else "低"}</span></span>'
-            for m, h in zip(morae, hi)
-        )
+        parts = []
+        for (chars, gap), h in zip(morae, hi):
+            for j, m in enumerate(chars):
+                cls = "mo " + ("hi" if h else "lo") + (" gap" if gap and j == 0 else "")
+                parts.append(
+                    f'<span class="{cls}"><span class="m">{esc(m)}</span>'
+                    f'<span class="t">{"高" if h else "低"}</span></span>'
+                )
+        cells = "".join(parts)
         tail = ""
         if acc is not None:
             tail = f'<span class="ptype">{esc(accent_badge(acc))} {esc(kind)}</span>'
@@ -309,6 +317,7 @@ def build_html(rows):
   .mo.hi .t{{color:var(--accent);}}
   .mo.lo .m{{color:var(--ink-2);}}
   .mo.lo .t{{color:var(--ink-3);}}
+  .mo.gap{{margin-left:12px;}}
   .ptype{{margin-left:8px;font-size:12px;color:var(--ink-3);padding-bottom:5px;}}
 
   .mean{{margin-top:8px;font-size:14.5px;}}

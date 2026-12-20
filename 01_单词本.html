@@ -76,6 +76,7 @@
   .mo.hi .t{color:var(--accent);}
   .mo.lo .m{color:var(--ink-2);}
   .mo.lo .t{color:var(--ink-3);}
+  .mo.gap{margin-left:12px;}
   .ptype{margin-left:8px;font-size:12px;color:var(--ink-3);padding-bottom:5px;}
 
   .mean{margin-top:8px;font-size:14.5px;}
@@ -119,22 +120,64 @@
 <div class="wrap">
 <header class="title">
   <h1>单词本</h1>
-  <div class="sub">给词 / 讲句子 → 记一条：读音 ＋ 音调数字 ＋ 例句 ｜ 共 2 词</div>
+  <div class="sub">给词 / 讲句子 → 记一条：读音 ＋ 音调数字 ＋ 例句 ｜ 共 7 词</div>
 </header>
 
 <div class="tools">
   <input id="q" type="search" placeholder="搜 汉字 / 假名 / 中文意思 / 例句…" autocomplete="off">
   <div class="hint">音调颜色：<b style="color:var(--accent)">高</b> 与 <b style="color:var(--ink-2)">低</b> 按拍标出；数字＝音调核（⓪ 平板，① 頭高，…）</div>
-  <div class="chips"><a href="#g-た">た</a><a href="#g-な">な</a></div>
+  <div class="chips"><a href="#g-あ">あ</a><a href="#g-か">か</a><a href="#g-た">た</a><a href="#g-な">な</a><a href="#g-ま">ま</a></div>
 </div>
 
-<div class="group" id="g-た">
-<h2><span class="num">た</span>1 词</h2>
-<article class="entry" data-k="登山 とざん 登山 初めて登山をしたとき、山の上からの景色を見て、感動した。">
+<div class="group" id="g-あ">
+<h2><span class="num">あ</span>1 词</h2>
+<article class="entry" data-k="行う おこなう 举行、举办、进行 歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。">
   <div class="head">
-    <span class="w">登山</span><span class="ac">①</span><span class="kna">とざん</span><span class="pos">名</span>
+    <span class="w">行う</span><span class="ac">⓪</span><span class="kna">おこなう</span><span class="pos">动1</span>
   </div>
-  <div class="pitch"><span class="mo hi"><span class="m">と</span><span class="t">高</span></span><span class="mo lo"><span class="m">ざ</span><span class="t">低</span></span><span class="mo lo"><span class="m">ん</span><span class="t">低</span></span><span class="ptype">① 頭高（第一拍高，之后降）</span></div>
+  <div class="pitch"><span class="mo lo"><span class="m">お</span><span class="t">低</span></span><span class="mo hi"><span class="m">こ</span><span class="t">高</span></span><span class="mo hi"><span class="m">な</span><span class="t">高</span></span><span class="mo hi"><span class="m">う</span><span class="t">高</span></span><span class="ptype">⓪ 平板（后续助词也不降）</span></div>
+  <div class="mean">举行、举办、进行</div>
+  <div class="ex"><div class="jp">歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。</div><div class="kna">かしゅのあおやまケイは、かいがいでもにんきがあり、アジアをちゅうしんにいろいろなくにでコンサートをおこなっている。</div><div class="zh">歌手青山KEI在海外也很有人气，以亚洲为中心在许多国家举办演唱会。</div></div>
+  <div class="note">音调 0（平板）｜原句用 行っている＝て形＋いる；五段促音便 行う→行って｜你给的题句（原形记）</div>
+</article>
+</div>
+<div class="group" id="g-か">
+<h2><span class="num">か</span>1 词</h2>
+<article class="entry" data-k="海外 かい がい 海外、国外 歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。">
+  <div class="head">
+    <span class="w">海外</span><span class="ac">①</span><span class="kna">かい がい</span><span class="pos">名</span>
+  </div>
+  <div class="pitch"><span class="mo hi"><span class="m">か</span><span class="t">高</span></span><span class="mo lo"><span class="m">い</span><span class="t">低</span></span><span class="mo lo gap"><span class="m">が</span><span class="t">低</span></span><span class="mo lo"><span class="m">い</span><span class="t">低</span></span><span class="ptype">① 頭高（第一拍高，之后降）</span></div>
+  <div class="mean">海外、国外</div>
+  <div class="ex"><div class="jp">歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。</div><div class="kna">かしゅのあおやまケイは、かいがいでもにんきがあり、アジアをちゅうしんにいろいろなくにでコンサートをおこなっている。</div><div class="zh">歌手青山KEI在海外也很有人气，以亚洲为中心在许多国家举办演唱会。</div></div>
+  <div class="note">音调 1（頭高）｜句子里 海外でも＝で（场所）＋も（也）｜你给的题句</div>
+</article>
+</div>
+<div class="group" id="g-た">
+<h2><span class="num">た</span>3 词</h2>
+<article class="entry" data-k="中心 ちゅう しん 中心 歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。">
+  <div class="head">
+    <span class="w">中心</span><span class="ac">⓪</span><span class="kna">ちゅう しん</span><span class="pos">名</span>
+  </div>
+  <div class="pitch"><span class="mo lo"><span class="m">ち</span><span class="t">低</span></span><span class="mo lo"><span class="m">ゅ</span><span class="t">低</span></span><span class="mo hi"><span class="m">う</span><span class="t">高</span></span><span class="mo hi gap"><span class="m">し</span><span class="t">高</span></span><span class="mo hi"><span class="m">ん</span><span class="t">高</span></span><span class="ptype">⓪ 平板（后续助词也不降）</span></div>
+  <div class="mean">中心</div>
+  <div class="ex"><div class="jp">歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。</div><div class="kna">かしゅのあおやまケイは、かいがいでもにんきがあり、アジアをちゅうしんにいろいろなくにでコンサートをおこなっている。</div><div class="zh">歌手青山KEI在海外也很有人气，以亚洲为中心在许多国家举办演唱会。</div></div>
+  <div class="note">音调 0（平板）｜～を中心に＝以…为中心（固定搭配）｜这道题选 を，不是 の／が／で</div>
+</article>
+<article class="entry" data-k="でも でも 也（在…也…） 歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。">
+  <div class="head">
+    <span class="w">でも</span><span class="ac">①</span><span class="kna">でも</span><span class="pos">助</span>
+  </div>
+  <div class="pitch"><span class="mo hi"><span class="m">で</span><span class="t">高</span></span><span class="mo lo"><span class="m">も</span><span class="t">低</span></span><span class="ptype">① 頭高（第一拍高，之后降）</span></div>
+  <div class="mean">也（在…也…）</div>
+  <div class="ex"><div class="jp">歌手の青山ケイは、海外でも人気があり、アジアを中心にいろいろな国でコンサートを行っている。</div><div class="kna">かしゅのあおやまケイは、かいがいでもにんきがあり、アジアをちゅうしんにいろいろなくにでコンサートをおこなっている。</div><div class="zh">歌手青山KEI在海外也很有人气，以亚洲为中心在许多国家举办演唱会。</div></div>
+  <div class="note">音调 1（頭高）｜这里 でも＝で（场所）＋も（也）；不是「但是」也不是「即使」｜你给的题句</div>
+</article>
+<article class="entry" data-k="登山 と ざん 登山 初めて登山をしたとき、山の上からの景色を見て、感動した。">
+  <div class="head">
+    <span class="w">登山</span><span class="ac">①</span><span class="kna">と ざん</span><span class="pos">名</span>
+  </div>
+  <div class="pitch"><span class="mo hi"><span class="m">と</span><span class="t">高</span></span><span class="mo lo gap"><span class="m">ざ</span><span class="t">低</span></span><span class="mo lo"><span class="m">ん</span><span class="t">低</span></span><span class="ptype">① 頭高（第一拍高，之后降）</span></div>
   <div class="mean">登山</div>
   <div class="ex"><div class="jp">初めて登山をしたとき、山の上からの景色を見て、感動した。</div><div class="kna">はじめてとざんをしたとき、やまのうえからのけしきをみて、かんどうした。</div><div class="zh">第一次去登山时，看到从山上望去的景色，感动了。</div></div>
   <div class="note">音调 1（頭高）｜也有人读 0（平板）｜你给的题</div>
@@ -152,11 +195,23 @@
   <div class="note">音调 3（尾高，后续助词降）｜题里句型：なんて＋きれいな＋眺め＋なんだろう</div>
 </article>
 </div>
+<div class="group" id="g-ま">
+<h2><span class="num">ま</span>1 词</h2>
+<article class="entry" data-k="申込書 もうし こみ しょ 报名表、申请书 先生、スピーチ大会の申込書を書いてきました。">
+  <div class="head">
+    <span class="w">申込書</span><span class="ac">⓪</span><span class="kna">もうし こみ しょ</span><span class="pos">名</span>
+  </div>
+  <div class="pitch"><span class="mo lo"><span class="m">も</span><span class="t">低</span></span><span class="mo hi"><span class="m">う</span><span class="t">高</span></span><span class="mo hi"><span class="m">し</span><span class="t">高</span></span><span class="mo hi gap"><span class="m">こ</span><span class="t">高</span></span><span class="mo hi"><span class="m">み</span><span class="t">高</span></span><span class="mo hi gap"><span class="m">し</span><span class="t">高</span></span><span class="mo hi"><span class="m">ょ</span><span class="t">高</span></span><span class="ptype">⓪ 平板（后续助词也不降）</span></div>
+  <div class="mean">报名表、申请书</div>
+  <div class="ex"><div class="jp">先生、スピーチ大会の申込書を書いてきました。</div><div class="kna">せんせい、スピーチたいかいのもうしこみしょをかいてきました。</div><div class="zh">老师，演讲大赛的报名表我写好带来了。</div></div>
+  <div class="note">音调 0（平板，后续助词不降）｜申し込み＋書；动词形 申し込む（もうしこむ）｜你给的句子</div>
+</article>
+</div>
 
 <footer>
   加词：把单词或句子发我 → 在 <code>单词本.tsv</code> 追加一行 → 跑 <code>python3 生成单词本.py</code>（<code>发布.sh</code> 会自动跑）。<br>
   音调数字：0＝平板（后续助词也高）；1＝頭高（第一拍高后降）；拍数＝尾高（最后一拍高，后续助词降）；其余＝中高（第 N 拍后降）。<br>
-  生成于 2026-12-20 13:17
+  生成于 2026-12-20 14:10
 </footer>
 </div>
 
